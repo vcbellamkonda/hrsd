@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moveworks and ServiceNow EmployeeWorks: Complete Overview Guide</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#d9dee5; --soft:#f4f6f9;
+  --brand:#0b5d4b; --brand2:#1f7a64; --accent:#6b4fbb; --warn:#a15c00; --bad:#a3262a; --good:#1d6b39;
+  --chip:#e8f3ef;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;background:#fff}
+.layout{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;background:#0f2a24;color:#d7e7e1;padding:22px 18px;font-size:13px}
+nav.toc h2{color:#fff;font-size:15px;margin:0 0 12px;border:0;padding:0}
+nav.toc a{color:#cfe4dc;text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover{color:#fff}
+nav.toc .l3{padding-left:14px;color:#9fbdb2;font-size:12px}
+nav.toc input{width:100%;padding:6px 8px;border-radius:6px;border:0;margin-bottom:12px}
+main{max-width:1000px;padding:28px 48px 80px}
+h1{font-size:2.3rem;line-height:1.2;margin:.2em 0}
+h2{font-size:1.7rem;color:var(--brand);border-bottom:3px solid var(--brand);padding-bottom:6px;margin-top:2.2em}
+h3{font-size:1.25rem;color:#163b33;margin-top:1.8em}
+h4{font-size:1.05rem;margin-top:1.4em;color:#2b3a48}
+p,li{max-width:78ch}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:#e6efec;color:#12352d}
+tr:nth-child(even) td{background:#fafbfc}
+.cover{background:linear-gradient(135deg,#0b5d4b,#123f63 70%,#3b2d73);color:#fff;border-radius:14px;padding:56px 48px;margin-bottom:30px}
+.cover h1{color:#fff;font-size:2.6rem}
+.cover .sub{font-size:1.15rem;opacity:.92;max-width:70ch}
+.cover .meta{margin-top:28px;font-size:.92rem;opacity:.85}
+.callout{border-left:5px solid var(--brand);background:var(--chip);padding:12px 16px;margin:16px 0;border-radius:4px}
+.callout.warn{border-color:var(--warn);background:#fdf3e4}
+.callout.bad{border-color:var(--bad);background:#fbeaea}
+.callout.info{border-color:var(--accent);background:#f0ecfa}
+.callout b.t{display:block;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.card h4{margin-top:0}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#e3e8ef;color:#2b3a48;margin-right:4px}
+.tag.doc{background:#dff0e8;color:#0b5d4b}
+.tag.web{background:#e9e3fa;color:#4a339b}
+.tag.est{background:#fdf0dc;color:#8a4f00}
+.src{font-size:12px;color:var(--muted)}
+.arch{display:grid;gap:8px;margin:18px 0}
+.arch .row{display:flex;gap:8px}
+.arch .lay{flex:1;border-radius:8px;padding:10px 12px;color:#fff;font-size:13px}
+.arch .lbl{width:170px;flex:none;background:#2b3a48;color:#fff;border-radius:8px;padding:10px;font-weight:600;font-size:13px}
+.l1{background:#3b6ea5}.l2{background:#2b7a78}.l3{background:#0b5d4b}.l4{background:#6b4fbb}.l5{background:#8a5a14}.l6{background:#a3262a}.l7{background:#44505e}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:14px 0}
+.flow .s{flex:1;min-width:120px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;position:relative}
+.flow .s b{display:block;color:var(--brand)}
+.gantt td.on{background:#1f7a64 !important;color:#fff}
+.gantt td.lt{background:#8fc7b5 !important}
+.gantt td{text-align:center;font-size:11.5px;padding:4px}
+.gantt td:first-child{text-align:left;font-size:12.5px;white-space:nowrap}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi div{background:var(--soft);border-radius:10px;padding:12px;text-align:center;border:1px solid var(--line)}
+.kpi b{display:block;font-size:1.6rem;color:var(--brand)}
+.kpi span{font-size:12px;color:var(--muted)}
+dl.gl dt{font-weight:700;color:#163b33;margin-top:10px}
+dl.gl dd{margin:2px 0 0 18px}
+.chapter{page-break-before:always;break-before:page}
+.small{font-size:12.5px;color:var(--muted)}
+code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:.92em}
+.qa b{color:#163b33}
+.toTop{position:fixed;right:18px;bottom:18px;background:var(--brand);color:#fff;border-radius:20px;padding:8px 14px;text-decoration:none;font-size:13px}
+@media screen and (max-width:900px){.layout{grid-template-columns:1fr}nav.toc{position:static;height:auto}main{padding:18px}.grid2,.grid3,.kpi{grid-template-columns:1fr}}
+@page{size:A4;margin:16mm 14mm}
+@media print{
+  html{font-size:12px}
+  .layout{display:block} nav.toc,.toTop{display:none}
+  main{max-width:none;padding:0}
+  .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.arch .lay,.arch .lbl,.gantt td,.callout,.tag,.kpi div{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table,.card,.callout{break-inside:avoid}
+  h2,h3,h4{break-after:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" id="toc">
+<h2>Contents</h2>
+<input id="tocq" placeholder="Filter sections..." aria-label="Filter sections">
+<a class="" href="#how-to-use">How to use this guide</a>
+<a class="" href="#exec-summary">Executive summary</a>
+<a class="" href="#ch1">1. Names, history and how the pieces fit</a>
+<a class="l3" href="#ch1-1">1.1 The product family at a glance</a>
+<a class="l3" href="#ch1-2">1.2 Timeline</a>
+<a class="l3" href="#ch1-3">1.3 Two engines, one web experience</a>
+<a class="l3" href="#ch1-4">1.4 Capability matrix: Employee Center vs EmployeeWorks</a>
+<a class="" href="#ch2">2. High-level overview</a>
+<a class="l3" href="#ch2-1">2.1 The problem it solves</a>
+<a class="l3" href="#ch2-2">2.2 What it does, in five capabilities</a>
+<a class="l3" href="#ch2-3">2.3 Who uses it</a>
+<a class="l3" href="#ch2-4">2.4 How it differs from what clients already have</a>
+<a class="l3" href="#ch2-5">2.5 Where it performs best, and where it doesn't</a>
+<a class="" href="#ch3">3. Technical architecture</a>
+<a class="l3" href="#ch3-1">3.1 Layered reference architecture</a>
+<a class="l3" href="#ch3-2">3.2 Deployment topology</a>
+<a class="l3" href="#ch3-3">3.3 The Agentic Reasoning Engine</a>
+<a class="l3" href="#ch3-4">3.4 Plugins, agents and Agent / Tool Studio</a>
+<a class="l3" href="#ch3-5">3.5 Enterprise Search</a>
+<a class="l3" href="#ch3-6">3.6 Identity, user import and access</a>
+<a class="l3" href="#ch3-7">3.7 ServiceNow integration in detail</a>
+<a class="l3" href="#ch3-8">3.8 The EmployeeWorks Web App</a>
+<a class="l3" href="#ch3-9">3.9 Otto, Now Assist skills and AI Specialists</a>
+<a class="l3" href="#ch3-10">3.10 Governance: AI Control Tower and AI Gateway</a>
+<a class="l3" href="#ch3-11">3.11 Security and compliance posture</a>
+<a class="l3" href="#ch3-12">3.12 Request walk-throughs</a>
+<a class="l3" href="#ch3-13">3.13 Non-functional considerations</a>
+<a class="" href="#ch4">4. Use cases</a>
+<a class="l3" href="#ch4-1">4.1 Six automation patterns</a>
+<a class="l3" href="#ch4-2">4.2 Use cases by department</a>
+<a class="l3" href="#ch4-3">4.3 HR employee-lifecycle map</a>
+<a class="l3" href="#ch4-4">4.4 Prioritizing use cases</a>
+<a class="l3" href="#ch4-5">4.5 Sample wave plan</a>
+<a class="" href="#ch5">5. Business value</a>
+<a class="l3" href="#ch5-1">5.1 Value levers</a>
+<a class="l3" href="#ch5-2">5.2 Proof points you can cite</a>
+<a class="l3" href="#ch5-3">5.3 KPIs and how to measure them</a>
+<a class="l3" href="#ch5-4">5.4 Worked ROI model (illustrative)</a>
+<a class="l3" href="#ch5-5">5.5 Value by stakeholder</a>
+<a class="" href="#ch6">6. Implementation: approach, steps and timelines</a>
+<a class="l3" href="#ch6-1">6.1 Who delivers what</a>
+<a class="l3" href="#ch6-2">6.2 Delivery phases</a>
+<a class="l3" href="#ch6-3">6.3 Timelines for four common scenarios</a>
+<a class="l3" href="#ch6-4">6.4 Step-by-step technical build checklist</a>
+<a class="l3" href="#ch6-5">6.5 Roles and RACI</a>
+<a class="l3" href="#ch6-6">6.6 Knowledge readiness</a>
+<a class="l3" href="#ch6-7">6.7 Testing strategy</a>
+<a class="l3" href="#ch6-8">6.8 Autonomy, thresholds and cost of error</a>
+<a class="l3" href="#ch6-9">6.9 Go-live readiness checklist</a>
+<a class="l3" href="#ch6-10">6.10 Hypercare and continuous improvement</a>
+<a class="l3" href="#ch6-11">6.11 Organizational change management</a>
+<a class="l3" href="#ch6-12">6.12 Risk register</a>
+<a class="" href="#ch7">7. Technical terminology glossary</a>
+<a class="l3" href="#ch7-1">7.1 Products and offerings</a>
+<a class="l3" href="#ch7-2">7.2 AI and reasoning</a>
+<a class="l3" href="#ch7-3">7.3 Building and extending</a>
+<a class="l3" href="#ch7-4">7.4 Identity, access and governance</a>
+<a class="l3" href="#ch7-5">7.5 Experience and channels</a>
+<a class="l3" href="#ch7-6">7.6 HRSD terms you will use alongside Moveworks</a>
+<a class="" href="#ch8">8. Integration capabilities</a>
+<a class="l3" href="#ch8-1">8.1 Channels</a>
+<a class="l3" href="#ch8-2">8.2 Microsoft Copilot: compete or complement?</a>
+<a class="l3" href="#ch8-3">8.3 ServiceNow integration</a>
+<a class="l3" href="#ch8-4">8.4 HCM, identity and business systems</a>
+<a class="l3" href="#ch8-5">8.5 Content sources for enterprise search</a>
+<a class="l3" href="#ch8-6">8.6 Integration methods</a>
+<a class="l3" href="#ch8-7">8.7 Integration discovery questions</a>
+<a class="" href="#ch9">9. Pain points and community feedback</a>
+<a class="l3" href="#ch9-1">9.1 What customers like</a>
+<a class="l3" href="#ch9-2">9.2 Pain points during implementation</a>
+<a class="l3" href="#ch9-3">9.3 Pain points after go-live</a>
+<a class="l3" href="#ch9-4">9.4 ServiceNow's own lessons learned</a>
+<a class="l3" href="#ch9-5">9.5 Analyst cautions</a>
+<a class="l3" href="#ch9-6">9.6 Turning feedback into a client message</a>
+<a class="" href="#ch10">10. Toolkit for clients, stakeholders and RFPs</a>
+<a class="l3" href="#ch10-1">10.1 Elevator pitches</a>
+<a class="l3" href="#ch10-2">10.2 Discovery questions (consolidated)</a>
+<a class="l3" href="#ch10-3">10.3 Objection handling</a>
+<a class="l3" href="#ch10-4">10.4 Competitive landscape</a>
+<a class="l3" href="#ch10-5">10.5 RFP response library</a>
+<a class="l3" href="#ch10-6">10.6 Commercial and licensing notes</a>
+<a class="l3" href="#ch10-7">10.7 Decision guide: which path?</a>
+<a class="" href="#appA">Appendix A. Scoping questionnaire (condensed)</a>
+<a class="l3" href="#appA-1">A.1 Engagement profile</a>
+<a class="l3" href="#appA-2">A.2 General, training and portal</a>
+<a class="l3" href="#appA-3">A.3 Moveworks assistant (Section 5.1)</a>
+<a class="l3" href="#appA-4">A.4 Standard inclusions to quote</a>
+<a class="" href="#appB">Appendix B. Go-live run sheet template</a>
+<a class="" href="#appC">Appendix C. Semantic test case template</a>
+<a class="" href="#appD">Appendix D. HR AI Specialist requirements template</a>
+<a class="" href="#appE">Appendix E. Sample discovery workshop agenda (2 days)</a>
+<a class="" href="#appF">Appendix F. Sources</a>
+<a class="l3" href="#appF-1">F.1 Documents in your HRSD folder</a>
+<a class="l3" href="#appF-2">F.2 Public sources</a>
+</nav>
+<main id="top">
+<section class="cover">
+<div class="small" style="color:#cfe;letter-spacing:.08em">HRSD PRACTICE · CLIENT, STAKEHOLDER AND RFP REFERENCE</div>
+<h1>Moveworks and ServiceNow EmployeeWorks</h1>
+<p class="sub">A complete overview guide: what it is, how it is built, what it can do, the value it creates, how to implement it, how it integrates with Microsoft Teams, Copilot, Slack and ServiceNow, and what customers say about it before, during and after go-live.</p>
+<div class="meta">Edition: December 2026 · Prepared from the HRSD working-folder documents (EmployeeWorks Scoping Guide v1.0, ServiceNow Otto for HRSD Implementation Guide, HRSD AI Specialist Implementor's Guide, EWF Go-Live Deployment Checklist) and public sources listed in Appendix F.</div>
+</section>
+
+<h2 id="how-to-use">How to use this guide</h2>
+<p>You asked for an overview of "employee works / move works". These are two names for closely linked things, and the difference matters when you talk to clients and write RFP responses:</p>
+<ul>
+<li><b>Moveworks</b> is the agentic AI assistant and enterprise search platform that ServiceNow acquired (announced March 2025, closed 15 December 2025). It is still sold on its own as well as inside ServiceNow deals.</li>
+<li><b>ServiceNow EmployeeWorks</b> is ServiceNow's flagship employee experience offering and the name of the SKU. It combines the Moveworks conversational assistant and enterprise search with ServiceNow's portal, workflows and governance. It became generally available on 26 February 2026.</li>
+<li><b>ServiceNow Otto</b> is the unified AI experience announced at Knowledge 2026 (5 May 2026) that merges Now Assist, Moveworks and AI Experience into one interface. EmployeeWorks is the first place customers meet Otto.</li>
+</ul>
+<p>The guide is written so you can lift sections straight into a client deck, a statement of work or an RFP response. Each chapter is self-contained. Labels show where a fact comes from:</p>
+<p><span class="tag doc">Folder doc</span> a document in your HRSD folder &nbsp; <span class="tag web">Public source</span> vendor documentation, press release, analyst or review site &nbsp; <span class="tag est">Estimate</span> practitioner guidance or an illustrative figure that you should validate for each client.</p>
+<div class="callout warn"><b class="t">Read before quoting numbers to a client</b>Product names, packaging and minimum versions have changed several times during 2025 and 2026. The scoping guide itself tells implementers to confirm minimum release versions against current product documentation rather than a fixed number. Treat every timeline and cost figure in this guide as a starting point, and confirm licensing with the ServiceNow account team.</div>
+
+<table>
+<tr><th style="width:30%">If you need to...</th><th>Go to</th></tr>
+<tr><td>Explain it in two minutes</td><td>Executive summary; Chapter 2 (High-level overview); Chapter 10.1 (elevator pitches)</td></tr>
+<tr><td>Whiteboard the architecture</td><td>Chapter 3 (Technical architecture), especially 3.1 layered view and 3.12 request walk-throughs</td></tr>
+<tr><td>Build a use-case shortlist</td><td>Chapter 4 (Use cases), especially the HR lifecycle map and the prioritization matrix</td></tr>
+<tr><td>Build a business case</td><td>Chapter 5 (Business value), with the worked ROI model</td></tr>
+<tr><td>Plan and estimate a project</td><td>Chapter 6 (Implementation), with timelines for four scenarios, RACI and go-live checklist</td></tr>
+<tr><td>Decode jargon</td><td>Chapter 7 (Glossary, 100+ terms)</td></tr>
+<tr><td>Answer "does it work with Teams / Copilot / Slack / Workday?"</td><td>Chapter 8 (Integrations)</td></tr>
+<tr><td>Prepare for objections and risks</td><td>Chapter 9 (Pain points and community feedback) and 10.3 (objection handling)</td></tr>
+<tr><td>Respond to an RFP</td><td>Chapter 10.5 (RFP response library) and Appendix A (scoping questionnaire)</td></tr>
+</table>
+
+<h2 id="exec-summary">Executive summary</h2>
+<p>Employees in large organizations deal with dozens of systems to get simple things done: reset a password, find the parental leave policy, check PTO, request software, update a bank account, get a laptop for a new starter. Traditional portals and scripted chatbots helped, but they made the employee find the right form, the right knowledge base and the right team. The result is high ticket volumes for low-value requests, long waits, and low satisfaction.</p>
+<p><b>Moveworks</b> addresses this with an AI assistant that lives where employees already work (Microsoft Teams, Slack, Microsoft 365 Copilot, a browser, an intranet or a mobile browser). Employees describe what they need in plain language. An agentic reasoning engine works out the intent, searches permission-aware enterprise content, fills and submits forms, runs actions in back-end systems (for example unlock an account, add someone to a distribution list, look up a PTO balance), files and tracks tickets, and hands off to a person when needed.</p>
+<p><b>ServiceNow EmployeeWorks</b> packages Moveworks with ServiceNow's employee portal (the EmployeeWorks Web App, the AI-native successor to Employee Center), HR Service Delivery and IT Service Management workflows, and AI Control Tower governance. In ServiceNow's words, it is "one of the first AI front doors that doesn't just summarize, it completes the work."</p>
+
+<div class="kpi">
+<div><b>$2.85B</b><span>Moveworks acquisition price (announced 10 Mar 2025)</span></div>
+<div><b>350+</b><span>Moveworks enterprise customers at acquisition, about 10% of the Fortune 500</span></div>
+<div><b>100+</b><span>languages supported by the Moveworks assistant</span></div>
+<div><b>~3 months</b><span>average time to implement reported by G2 reviewers</span></div>
+</div>
+
+<div class="grid2">
+<div class="card"><h4>Why clients buy it</h4>
+<ul><li>One conversational front door across IT, HR, finance, facilities and more.</li>
+<li>Answers grounded in the client's own content, respecting existing permissions.</li>
+<li>Completes work, not just answers: forms, tickets, approvals, account actions.</li>
+<li>Meets employees in Teams, Slack and Copilot, so adoption does not depend on a portal visit.</li>
+<li>Governed and auditable through ServiceNow AI Control Tower.</li></ul></div>
+<div class="card"><h4>What makes or breaks it</h4>
+<ul><li>Knowledge quality: the assistant answers from the knowledge you give it.</li>
+<li>Completable workflows: a request the assistant can explain but not finish is "assisted", not automated.</li>
+<li>Identity and permissions: it acts with the user's access, so directory data must be right.</li>
+<li>Change management: employees must know what it can do and how to reach a person.</li>
+<li>Measured, staged autonomy: start small, prove accuracy, then expand by category.</li></ul></div>
+</div>
+
+<p><b>Typical delivery shape.</b> Implementation follows four phases: Discover, Configure, Test and Iterate, Deploy and Operate. A Moveworks-only assistant on an existing ServiceNow instance is commonly live for a pilot population in about 8 to 12 weeks; moving an Employee Center Pro estate to the EmployeeWorks Web App adds portal migration work (about 12 to 20 weeks); a bundled net-new HR Service Delivery plus EmployeeWorks program runs 6 to 9 months because HRSD must go live first. <span class="tag est">Estimate</span></p>
+<p><b>What customers say.</b> Reviewers praise the single front door, 24/7 handling of routine requests, and responsive customer-success teams (G2 rating 4.3/5, Gartner Peer Insights 4.4/5). The recurring complaints are answer quality when knowledge is weak, rough handoff to humans on complex requests, integration effort for legacy or non-ServiceNow systems, the cost and the need for specialist skills to customize, and uncertainty about roadmap during the ServiceNow integration. Chapter 9 pairs each complaint with a mitigation you can put in a plan.</p>
+
+<!-- ============ CHAPTER 1 ============ -->
+<h2 id="ch1" class="chapter">1. Names, history and how the pieces fit</h2>
+<p>Clients are often confused by the naming. Getting it right early builds credibility, so this chapter sets out the product family and its history.</p>
+
+<h3 id="ch1-1">1.1 The product family at a glance</h3>
+<table>
+<tr><th>Name</th><th>What it is</th><th>Where it shows up</th><th>Source</th></tr>
+<tr><td><b>Moveworks</b></td><td>Agentic AI assistant platform: reasoning engine, enterprise search, plugins and agents, Agent/Tool Studio, AI Agent Marketplace, analytics. Founded 2016 in Mountain View; acquired by ServiceNow.</td><td>Teams, Slack, Microsoft 365 Copilot, Webex, Google Chat, Zoom, web (My Moveworks), embedded web chat, Conversations API</td><td><span class="tag web">Public</span></td></tr>
+<tr><td><b>ServiceNow EmployeeWorks</b></td><td>"ServiceNow's flagship employee experience offering and the name of the SKU."</td><td>EmployeeWorks Web App, Teams, Slack, any browser</td><td><span class="tag doc">Scoping Guide</span></td></tr>
+<tr><td><b>EmployeeWorks Web App</b></td><td>"The conversation-first interface within [EmployeeWorks] when the conversation engine is powered by Moveworks." The AI-native employee portal and intended successor to Employee Center.</td><td>Browser, mobile browser (dedicated mobile app on roadmap)</td><td><span class="tag doc">Scoping Guide</span></td></tr>
+<tr><td><b>Now Assist Virtual Agent (NAVA) Web App</b></td><td>The same web experience on the Now Assist engine instead of Moveworks. For customers who arrive with Now Assist for Virtual Agent.</td><td>Browser</td><td><span class="tag doc">Scoping Guide</span></td></tr>
+<tr><td><b>EmployeeWorks Web App Extended</b></td><td>Add-on to either web app variant: App Launcher, Campaigns, Content Publishing (Microsites and Kiosk on roadmap).</td><td>Web app</td><td><span class="tag doc">Scoping Guide</span></td></tr>
+<tr><td><b>ServiceNow Otto</b></td><td>Unified AI experience combining Now Assist, Moveworks and AI Experience. Conversational AI, enterprise search, AI voice agents and AI Data Explorer in one experience, governed by AI Control Tower.</td><td>EmployeeWorks first, then all ServiceNow products</td><td><span class="tag doc">Otto Guide</span> <span class="tag web">Press</span></td></tr>
+<tr><td><b>Now Assist</b></td><td>ServiceNow's generative AI skills inside workflows (summarization, resolution notes, knowledge generation, AI Search Genius Results). Now folded into Otto.</td><td>Agent Workspace, Core UI, Otto Panel</td><td><span class="tag doc">Otto Guide</span></td></tr>
+<tr><td><b>AI Specialists / Autonomous Workforce</b></td><td>Productized AI workers assigned work like a team member, resolving it end to end (for example L1 Service Desk AI Specialist; HR AI Specialist).</td><td>Behind the scenes, on cases and incidents</td><td><span class="tag doc">AI Specialist Guide</span></td></tr>
+<tr><td><b>AI Control Tower</b></td><td>Governance layer: logs AI interactions, enforces policy, explains AI decisions.</td><td>Admin and governance teams</td><td><span class="tag doc">Otto Guide</span></td></tr>
+<tr><td><b>Employee Center / Employee Center Pro</b></td><td>The existing ServiceNow employee portal. Pro adds communities, campaigns, content publishing, App Launcher, Manager Hub, Alumni portal and more.</td><td>Browser, Now Mobile</td><td><span class="tag doc">Scoping Guide</span></td></tr>
+</table>
+
+<div class="callout info"><b class="t">The one-sentence version for clients</b>"Moveworks is the conversational brain and enterprise search; ServiceNow is the system of action and governance; EmployeeWorks is the product that puts them together as a single AI front door for every employee, and Otto is the name of that AI experience across ServiceNow."</div>
+
+<h3 id="ch1-2">1.2 Timeline</h3>
+<table>
+<tr><th style="width:22%">Date</th><th>Event</th></tr>
+<tr><td>2016</td><td>Moveworks founded (Bhavin Shah, CEO). Initial focus: IT support automation in chat.</td></tr>
+<tr><td>2020</td><td>Moveworks achieves SOC 2 Type 2 compliance; later ISO 27001 and further ISO certifications.</td></tr>
+<tr><td>2023 to 2024</td><td>Moveworks moves from "IT bot" to enterprise copilot: Enterprise Search, Creator Studio, Brief Me, Quick GPT, Channel Resolver for Slack, Agentic Automation Engine and AI Agent Marketplace.</td></tr>
+<tr><td>15 Jan 2025</td><td>Moveworks expands its alliance with Microsoft: the Moveworks agent becomes available inside Microsoft 365 Copilot and Teams, purchasable through Azure Marketplace with MACC spend.</td></tr>
+<tr><td>10 Mar 2025</td><td>ServiceNow announces it will acquire Moveworks for $2.85 billion (cash and stock). About 250 mutual customers; most Moveworks deployments already used ServiceNow as the system of action.</td></tr>
+<tr><td>25 Sep 2025</td><td>Moveworks deepens its Microsoft partnership with a new Microsoft Marketplace integration.</td></tr>
+<tr><td>15 Dec 2025</td><td>Acquisition closes.</td></tr>
+<tr><td>26 Feb 2026</td><td>ServiceNow launches the Autonomous Workforce (AI specialists) and ServiceNow EmployeeWorks, and adds Moveworks to the ServiceNow AI Platform. EmployeeWorks is generally available. Moveworks remains available standalone.</td></tr>
+<tr><td>9 Apr 2026</td><td>New packaging: AI is no longer a separate SKU. Products include AI by tier: Foundation (assisted), Advanced (agentic) and Prime (autonomous), all governed by AI Control Tower.</td></tr>
+<tr><td>5 May 2026</td><td>Knowledge 2026: ServiceNow Otto announced as the unified AI experience across Now Assist, Moveworks and AI Experience. Available first in EmployeeWorks and AI Control Tower; rollout across products over the following year. EmployeeWorks had generated six deals over $1 million in net new ACV in its first month.</td></tr>
+<tr><td>Oct to Nov 2026</td><td>ServiceNow publishes the Otto for HRSD Implementation Guide (October) and the EmployeeWorks Scoping Guide v1.0 (November), both in your HRSD folder.</td></tr>
+</table>
+
+<h3 id="ch1-3">1.3 Two engines, one web experience</h3>
+<p>A key point from the scoping guide: "EmployeeWorks Web App and the Now Assist Virtual Agent Web App are the same web experience on different AI engines, Moveworks and Now Assist respectively, not successive tiers." Moveworks is the default engine for EmployeeWorks; Now Assist Virtual Agent is "the exception path for customers who arrive with those instead." Either variant can be paired with the Extended add-on. One documented difference: AI-powered communications authoring is Now Assist only.</p>
+<div class="grid2">
+<div class="card"><h4>EmployeeWorks Web App (Moveworks engine)</h4>
+<ul><li>Requires Moveworks to be implemented first.</li>
+<li>Assistant reaches Teams, Slack, Webex, Google Chat, Zoom and the portal.</li>
+<li>Enterprise search across 50+ content systems.</li>
+<li>Built with Agent Studio / Tool Studio plugins.</li>
+<li>Delivered by Moveworks PS, a partner, or ServiceNow Expert Services with Moveworks PS input.</li></ul></div>
+<div class="card"><h4>Now Assist Virtual Agent Web App</h4>
+<ul><li>Does not require Moveworks.</li>
+<li>Uses Virtual Agent topics, NLU/LLM topic discovery and Now Assist skills.</li>
+<li>Standard adapters for Slack and Microsoft Teams.</li>
+<li>Good fit for customers already invested in NAVA.</li>
+<li>A partner handles a later move from Now Assist to Moveworks if wanted.</li></ul></div>
+</div>
+
+<h3 id="ch1-4">1.4 Capability matrix: Employee Center vs EmployeeWorks</h3>
+<p>From the scoping guide's internal capability matrix <span class="tag doc">Scoping Guide 1.2</span>. "Roadmap" means mentioned in roadmap material only; "Yes*" means it can be built but is not out of the box.</p>
+<table>
+<tr><th>Feature</th><th>EC</th><th>EC Pro</th><th>EmployeeWorks Web App (Moveworks)</th><th>NAVA Web App</th><th>Extended add-on</th></tr>
+<tr><td>Employee onboarding</td><td>No</td><td>Yes</td><td>Yes</td><td>Roadmap</td><td>n/a</td></tr>
+<tr><td>Alumni Portal</td><td>No</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Communities</td><td>No</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Now Assist</td><td>Separate licence</td><td>Separate licence</td><td>No</td><td>Yes</td><td>n/a</td></tr>
+<tr><td>App Launcher</td><td>No</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Moveworks</td><td>No</td><td>No</td><td>Yes</td><td>No</td><td>n/a</td></tr>
+<tr><td>Active Items</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>n/a</td></tr>
+<tr><td>Org Chart</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>n/a</td></tr>
+<tr><td>Employee Profile</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Approvals Hub (managers)</td><td>No</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Manager Hub</td><td>No</td><td>Yes</td><td>Roadmap</td><td>Roadmap</td><td>n/a</td></tr>
+<tr><td>Pre-Hire Portal</td><td>No</td><td>Yes</td><td>Yes*</td><td>Yes*</td><td>No</td></tr>
+<tr><td>Campaigns</td><td>No</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Content Publishing</td><td>No</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Microsites</td><td>No</td><td>Yes</td><td>Roadmap</td><td>Roadmap</td><td>Roadmap</td></tr>
+<tr><td>Company News and Events</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Roadmap</td></tr>
+<tr><td>Kiosk Experience</td><td>No</td><td>Yes</td><td>No</td><td>No</td><td>Roadmap</td></tr>
+</table>
+<div class="callout"><b class="t">What this means in a client conversation</b>No EmployeeWorks equivalent is documented for Alumni Portal, Communities or Kiosk, so customers who rely on those keep Employee Center Pro. Running EC Pro and EmployeeWorks side by side "is a valid end state", not only a transition. Approvals work in the Inbox and task pages, but the Approvals Hub with Workday and SAP Concur integrations is documented only for EC Pro.</div>
+
+<!-- ============ CHAPTER 2 ============ -->
+<h2 id="ch2" class="chapter">2. High-level overview</h2>
+
+<h3 id="ch2-1">2.1 The problem it solves</h3>
+<p>ServiceNow's Knowledge 2026 framing is that "enterprise AI has a completion problem": most AI answers questions and then stops short of finishing the job. Employees still have to work out which portal, which form, which team. Requests bounce between HR, IT, finance and facilities. Service desks absorb huge volumes of repetitive contacts (password resets, access requests, "where is the policy" questions) that a well-designed assistant could complete instantly.</p>
+<table>
+<tr><th>Employee pain today</th><th>What Moveworks / EmployeeWorks changes</th></tr>
+<tr><td>"I don't know where to go." Many portals, intranets and knowledge bases.</td><td>One conversational front door in the tools employees already use; the assistant decides which system to use.</td></tr>
+<tr><td>Search returns 40 links, half of them outdated or not for me.</td><td>Enterprise search that is permission-aware and personalized by role, location, language and department, with a summarized answer and citations.</td></tr>
+<tr><td>Forms are long and confusing; I pick the wrong category.</td><td>The assistant finds the right catalog item, collects the fields in conversation, and submits it.</td></tr>
+<tr><td>Simple tasks need a ticket and a wait (unlock account, join a distribution list, check PTO).</td><td>Direct actions in back-end systems through plugins, completed in seconds, 24/7.</td></tr>
+<tr><td>I don't know the status of my request.</td><td>Proactive notifications, ticket status in chat, approvals in chat.</td></tr>
+<tr><td>Agents spend time on repetitive Level 1 work.</td><td>Deflection of routine work; summarized handoff to a live agent for complex cases.</td></tr>
+</table>
+
+<h3 id="ch2-2">2.2 What it does, in five capabilities</h3>
+<div class="grid3">
+<div class="card"><h4>1. Converse</h4><p>Understands natural language in 100+ languages, handles multi-turn conversation, asks clarifying questions, and keeps context across turns.</p></div>
+<div class="card"><h4>2. Find</h4><p>Enterprise search across SharePoint, Confluence, Google Drive, ServiceNow Knowledge, Box, Zendesk, Workday and 40+ more, respecting source permissions.</p></div>
+<div class="card"><h4>3. Do</h4><p>Runs actions through plugins: unlock accounts, reset MFA, provision software, manage distribution lists, look up PTO, update records, file and update tickets.</p></div>
+<div class="card"><h4>4. Notify</h4><p>Ambient agents and Employee Comms push targeted messages, approval requests and reminders, triggered by schedules or system events.</p></div>
+<div class="card"><h4>5. Hand off</h4><p>Escalates to live agent chat or files a ticket with a summary when it cannot finish, so nobody has to repeat themselves.</p></div>
+<div class="card"><h4>6. Learn and govern</h4><p>Assistant Insights and AI Control Tower show usage, gaps, feedback, policy exceptions and value.</p></div>
+</div>
+
+<h3 id="ch2-3">2.3 Who uses it</h3>
+<table>
+<tr><th>Persona</th><th>What they get</th><th>Typical interactions</th></tr>
+<tr><td>Employee (office)</td><td>Instant answers and self-service in Teams or Slack</td><td>"How do I enrol my spouse in dental?" "I need Visio." "Unlock my account."</td></tr>
+<tr><td>Deskless / frontline worker</td><td>Mobile-browser access, plain-language help, multilingual</td><td>"When is my next pay date?" "How do I swap a shift?"</td></tr>
+<tr><td>New hire / pre-hire</td><td>Guided onboarding, answers before day one</td><td>"What do I bring on my first day?" "When will my laptop arrive?"</td></tr>
+<tr><td>Manager</td><td>Approvals in chat, team insights, guided processes</td><td>"Approve Priya's expense." "Start a transfer for my report."</td></tr>
+<tr><td>HR / IT agent</td><td>Fewer repetitive tickets, AI summaries on handoff</td><td>Receives case with conversation summary; uses Now Assist skills in Agent Workspace</td></tr>
+<tr><td>Platform and knowledge admins</td><td>Insights on gaps, content health, plugin performance</td><td>Fix knowledge gaps; tune plugins; review AI Control Tower</td></tr>
+<tr><td>Executives</td><td>Measurable productivity and experience gains</td><td>Value dashboards; adoption and deflection trends</td></tr>
+</table>
+
+<h3 id="ch2-4">2.4 How it differs from what clients already have</h3>
+<table>
+<tr><th>Dimension</th><th>Classic portal (Employee Center)</th><th>Scripted chatbot / classic Virtual Agent</th><th>Moveworks / EmployeeWorks</th></tr>
+<tr><td>Entry point</td><td>Employee navigates to a portal</td><td>Chat window on the portal or Teams</td><td>Wherever the employee is: Teams, Slack, Copilot, browser, portal</td></tr>
+<tr><td>Understanding</td><td>Keyword search and menus</td><td>Intent matching to pre-defined topics (NLU)</td><td>LLM-based reasoning loop that plans, picks tools and adapts</td></tr>
+<tr><td>Coverage</td><td>What is in the catalog and KB</td><td>Only the topics someone built</td><td>All connected content and plugins; hundreds of pre-built use cases</td></tr>
+<tr><td>Completion</td><td>Employee fills forms</td><td>Topic flows can submit simple items</td><td>Fills forms conversationally, runs actions, tracks to completion</td></tr>
+<tr><td>Cross-department</td><td>Separate portals or taxonomies</td><td>Separate topics per department</td><td>One assistant across IT, HR, finance, facilities</td></tr>
+<tr><td>Maintenance</td><td>Content and catalog upkeep</td><td>Heavy topic authoring and NLU tuning</td><td>Knowledge and plugin upkeep; less intent authoring</td></tr>
+<tr><td>Governance</td><td>Platform ACLs</td><td>Platform ACLs</td><td>Source ACLs plus AI guardrails, AI Control Tower logging</td></tr>
+</table>
+
+<h3 id="ch2-5">2.5 Where it performs best, and where it doesn't</h3>
+<div class="grid2">
+<div class="card"><h4 style="color:var(--good)">Performs best with</h4>
+<ul><li>Strong, well-maintained knowledge written for requesters</li>
+<li>Repeatable requests with a clear, documented resolution path</li>
+<li>Well-described catalog items</li>
+<li>Explicit policy rules (eligibility, entitlement)</li>
+<li>Work that bounces between teams today</li></ul></div>
+<div class="card"><h4 style="color:var(--bad)">Keep a human in the loop for</h4>
+<ul><li>Sparse, outdated or IT-internal knowledge</li>
+<li>Complex multi-step troubleshooting across several systems</li>
+<li>Undocumented tribal knowledge</li>
+<li>Highly sensitive categories: personal data, ER investigations, bereavement, security incidents</li></ul></div>
+</div>
+<p class="src">Source: ServiceNow Otto for HRSD Implementation Guide, "Where Otto performs best" <span class="tag doc">Folder doc</span></p>
+<!-- ============ CHAPTER 3 ============ -->
+<h2 id="ch3" class="chapter">3. Technical architecture</h2>
+<p>This chapter describes the architecture end to end, from the channel an employee types in to the system record that changes. It combines the Moveworks platform documentation <span class="tag web">Public</span> with the ServiceNow EmployeeWorks and Otto implementation material <span class="tag doc">Folder docs</span>.</p>
+
+<h3 id="ch3-1">3.1 Layered reference architecture</h3>
+<div class="arch">
+<div class="row"><div class="lbl">1. People</div><div class="lay l7">Employees · Frontline workers · New hires · Managers · HR / IT agents · Admins</div></div>
+<div class="row"><div class="lbl">2. Channels</div><div class="lay l1">Microsoft Teams · Microsoft 365 Copilot · Slack (incl. Channel Resolver) · Webex · Google Chat · Zoom · EmployeeWorks Web App · My Moveworks · Embedded web assistant · Mobile browser · Conversations API · Voice (Otto)</div></div>
+<div class="row"><div class="lbl">3. Experience</div><div class="lay l2">EmployeeWorks Web App: conversational assistant, personalized canvas, Inbox (approvals and tasks), My Requests, Featured Apps, Kudos, Calendar, Profile and Org Chart, News and Events · Extended: App Launcher, Campaigns, Content Publishing</div></div>
+<div class="row"><div class="lbl">4. AI brain</div><div class="lay l3">Agentic Reasoning Engine / Agentic Orchestrator: reasoning loop (plan → select tool → execute → review → adapt) · context (org content and terms, user attributes, available tools, conversation history) · foundation LLMs plus small task models (language detection, toxicity, translation) · guardrails · citations</div></div>
+<div class="row"><div class="lbl">5. Capabilities</div><div class="lay l4">Enterprise Search · Forms (catalog) · Ticketing · Knowledge answers · Plugins and AI agents (Tool/Agent Studio, AI Agent Marketplace, MCP plugins) · Ambient agents · Brief Me · Quick GPT · Employee Comms · Live-agent handoff · AI Specialists</div></div>
+<div class="row"><div class="lbl">6. Connectors</div><div class="lay l5">ServiceNow (ITSM, HRSD, Knowledge, Catalog) · Identity (Okta, Entra ID, Google Workspace, Ping, AD) · HCM (Workday, SAP SuccessFactors) · Content (SharePoint, Confluence, Google Drive, Box, Zendesk...) · Collaboration (Outlook, OneDrive, Slack) · Custom HTTP APIs · On-prem via secure agent</div></div>
+<div class="row"><div class="lbl">7. Governance</div><div class="lay l6">AI Control Tower (logging, policy, explainability) · AI Gateway (MCP controls) · Moveworks Setup (Bot Access Rules, domains, steerability) · Source-system ACLs · SOC 2 Type 2, ISO 27001/27017/27018/27701/42001, CSA STAR L2, FedRAMP · regional hosting on AWS</div></div>
+</div>
+<p class="small">Figure 3.1. Logical layers. Moveworks runs as a multi-tenant SaaS hosted on AWS in regional environments; ServiceNow runs on the customer's ServiceNow instance. The two connect through the ServiceNow connector and Moveworks update sets.</p>
+
+<h3 id="ch3-2">3.2 Deployment topology</h3>
+<p>There are two cloud platforms in a Moveworks-powered EmployeeWorks deployment, and it helps to draw both on the whiteboard:</p>
+<table>
+<tr><th>Component</th><th>Where it runs</th><th>What it holds</th></tr>
+<tr><td>Moveworks tenant ("Moveworks instance")</td><td>Moveworks cloud on AWS, in the customer's chosen region: US Commercial, EU, US GovCloud, Canada, Australia, UK or Japan</td><td>Reasoning engine, search indexes of ingested content, imported user identities, plugin definitions, conversation logs and analytics</td></tr>
+<tr><td>Moveworks Setup</td><td>Web admin console of the tenant</td><td>Connectors, identity configuration, bot access rules, channel configuration, plugin and domain settings</td></tr>
+<tr><td>MyMoveworks</td><td>Web URL of the tenant (base URL needed for the web app)</td><td>Web chat surface and user-facing settings</td></tr>
+<tr><td>ServiceNow instance(s)</td><td>ServiceNow cloud (customer's dev, test, prod)</td><td>HRSD/ITSM workflows, catalog, knowledge, cases, the EmployeeWorks Web App, AI Control Tower, update sets <code>moveworks.base</code> and <code>moveworks.acl</code></td></tr>
+<tr><td>Chat platform apps</td><td>Microsoft Teams / Slack / others</td><td>The Moveworks bot app installed in the customer's tenant or workspace</td></tr>
+<tr><td>On-premise connectivity</td><td>Customer network</td><td>Secure agent for systems behind the firewall (for example on-prem AD, SharePoint Server, Confluence Data Center)</td></tr>
+</table>
+<div class="callout"><b class="t">Environments</b>The scoping guide asks "Do you need a sandbox environment for testing? How many?" Moveworks documentation has a dedicated "Multiple environments" guide that must be read before creating the first connector when dev, test and prod are all in scope, because a connector name cannot be changed later and is referenced in the Bot Account's Integration ID.</div>
+
+<h3 id="ch3-3">3.3 The Agentic Reasoning Engine</h3>
+<p>The reasoning engine is the core of Moveworks. Per Moveworks documentation, a language model reasons over the user's request and calls tools in a loop: it plans steps toward a goal, selects and runs the next action, reviews the result, and adjusts the plan. The newer <b>Agentic Orchestrator</b> is described as the upgrade to this engine.</p>
+<div class="flow">
+<div class="s"><b>1. Read context</b>User message, conversation history, user attributes (location, department, role), org terminology, tools available to this user</div>
+<div class="s"><b>2. Plan</b>Break the goal into steps; decide whether to answer, search, ask a clarifying question or run a plugin</div>
+<div class="s"><b>3. Select tool</b>Retrieve and rank candidate plugins/tools; may use several tools in one turn</div>
+<div class="s"><b>4. Collect slots</b>Ask for missing inputs; slot resolvers convert names to system IDs</div>
+<div class="s"><b>5. Execute</b>Run actions (HTTP, compound, script, LLM, built-in) through connectors with user-level permissions</div>
+<div class="s"><b>6. Review and respond</b>Check results, handle size limits, cite sources, confirm before risky actions, show progress</div>
+</div>
+<h4>Key design elements</h4>
+<table>
+<tr><th>Element</th><th>Description</th><th>Why it matters to the client</th></tr>
+<tr><td>Reasoning loop</td><td>Plans, executes step by step, shows progress, asks for confirmation when needed</td><td>Handles multi-step requests ("order a laptop for my new hire and add her to the team DL")</td></tr>
+<tr><td>Tools</td><td>Search, workflows, API calls, code, summarization; built-in or added through Tool Studio</td><td>Extensible without re-training a model</td></tr>
+<tr><td>Context management</td><td>Conversation history, personalization (location, department), domains, entity catalog</td><td>Answers fit the person: a UK employee gets UK policy</td></tr>
+<tr><td>Model mix</td><td>Large foundation models for reasoning and planning; smaller task-specific models for language detection, toxicity checks and translation</td><td>Balances accuracy, speed and cost; identity validation is done by deterministic systems, not LLMs</td></tr>
+<tr><td>Guardrails</td><td>Toxicity filter, conversational safeguards, grounding to reduce hallucination, AI disclaimers, steerability tools, prompt-injection protection, query risk assessment</td><td>Safety and brand protection</td></tr>
+<tr><td>Citations</td><td>Source attribution in responses</td><td>Employees can verify; builds trust</td></tr>
+<tr><td>Structured data analysis</td><td>Interprets and presents tabular output from actions</td><td>Data questions answered in readable form</td></tr>
+</table>
+
+<h3 id="ch3-4">3.4 Plugins, agents and Agent / Tool Studio</h3>
+<p>Custom capability is built in <b>Agent Studio</b> (earlier called Creator Studio; current documentation calls the builder <b>Tool Studio</b>, with a <b>Plugin Workspace</b> and an <b>Agent Architect</b> that gives best-practice guidance). The hierarchy is: <b>assistants contain agents, and agents use plugins</b>.</p>
+<h4>Plugin lifecycle</h4>
+<div class="flow">
+<div class="s"><b>Trigger</b>User utterance (conversational plugin) or webhook / schedule (ambient agent)</div>
+<div class="s"><b>Selection</b>Reasoning engine retrieves and ranks plugins</div>
+<div class="s"><b>Slots</b>Inputs collected and resolved (e.g. room name → room ID)</div>
+<div class="s"><b>Actions</b>HTTP, Compound, Script, LLM, Built-in</div>
+<div class="s"><b>Data Bank</b>Stores slot values and outputs for later steps</div>
+<div class="s"><b>Response</b>Message, card, citation, confirmation</div>
+</div>
+<table>
+<tr><th>Building block</th><th>Definition</th><th>Example</th></tr>
+<tr><td>Conversational plugin</td><td>Triggered by a user message. The most common plugin type.</td><td>"What's my PTO balance?" → Workday API lookup</td></tr>
+<tr><td>Ambient agent</td><td>Triggered by a system event (webhook) or a schedule; runs without user interaction.</td><td>Notify a manager when a new hire's start date is 5 days away and tasks are incomplete</td></tr>
+<tr><td>Slot / slot resolver</td><td>An input the plugin needs; resolvers convert natural language to IDs.</td><td>"Visio" → software catalog item sys_id</td></tr>
+<tr><td>HTTP action</td><td>Calls a REST API through a connector.</td><td>POST to ServiceNow Table API</td></tr>
+<tr><td>Compound action</td><td>Orchestrates several actions with logic.</td><td>Check eligibility → create request → notify approver</td></tr>
+<tr><td>Script action</td><td>Runs code for data transformation.</td><td>Format a date, compute tenure</td></tr>
+<tr><td>LLM action</td><td>Uses a model for a sub-task.</td><td>Summarize a policy for the user</td></tr>
+<tr><td>Built-in action</td><td>Platform-provided operations.</td><td>Send a message, create a ticket</td></tr>
+<tr><td>Connector</td><td>Authenticates and routes requests to external systems.</td><td>ServiceNow, Jira, Salesforce, custom APIs</td></tr>
+<tr><td>MCP plugin</td><td>Connect tools exposed through Model Context Protocol.</td><td>An internal tool server exposed to the assistant</td></tr>
+</table>
+<div class="callout warn"><b class="t">Scoping tip</b>The scoping guide notes that native self-service actions (account lockout alerts, MFA reset, password reset and expiry reminders, software provisioning, distribution list management) "have specific flows and features which should be discussed prior to a final decision as Agent Studio may end up being the more scalable solution." Ask the client for each custom skill whether it uses a standard integration or needs a custom build.</div>
+
+<h3 id="ch3-5">3.5 Enterprise Search</h3>
+<p>Enterprise Search gives role-, region-, language- and access-aware answers across business apps. Content is either <b>indexed</b> (ingested into Moveworks) or queried through a <b>live API</b> with the user's own authentication.</p>
+<h4>Connector tiers</h4>
+<table>
+<tr><th>Tier</th><th>Scale</th><th>Systems</th><th>Permissions</th></tr>
+<tr><td><b>Max Capacity</b></td><td>Up to 100M documents each</td><td>Box, Confluence Cloud, Google Drive, Microsoft OneDrive (live API), Outlook (live API), ServiceNow Cloud (indexed; needs update sets), SharePoint Online (indexed, plus live API for personal files), Slack (live API), Unily, Zendesk</td><td>Permission ingestion out of the box on indexed connectors; live API connectors use the user's own authentication</td></tr>
+<tr><td><b>Classic</b></td><td>Up to 100K documents each</td><td>35+ systems including Axero, BMC Remedy, Cherwell, Confluence Data Center, Contentful, Dropbox, Freshservice, Freshdesk, GitHub, Guru, Igloo, Interact, Ivanti, Jive, LumApps, ManageEngine, Notion, Quip, Salesforce Service Cloud, SAP WorkZone, ServiceNow (cloud and on-prem), SharePoint Server, Simpplr, Staffbase, WordPress, Workday</td><td>Built-in permission ingestion listed only for Confluence Cloud, Confluence Data Center, Dropbox and ServiceNow; others must be treated as public or managed by category</td></tr>
+</table>
+<h4>Content visibility model</h4>
+<ul>
+<li><b>Permissioned</b>: employees see only what they are authorized to see in the source.</li>
+<li><b>Public</b>: visible to all users of the assistant.</li>
+<li><b>Personal</b>: private repositories (own email, OneDrive) available only through user-granted authentication.</li>
+</ul>
+<p>The scoping guide asks whether access should be "mirrored directly from the source system, or managed separately within Moveworks by category, space, site, or a specific field." This is one of the most important design decisions: mirroring keeps one source of truth; managing inside Moveworks is simpler for sources without permission ingestion but creates a second place to maintain.</p>
+<div class="callout bad"><b class="t">Known gotcha</b>Sync frequency. Imports and indexes run on schedules (user import typically every 4 hours). One Gartner Peer Insights reviewer complained that data "only refreshes every 8 hours" and that wrong answers drove users back to Slack DMs. Set expectations on freshness and publish urgent content changes early.</div>
+
+<h3 id="ch3-6">3.6 Identity, user import and access</h3>
+<p>Moveworks keeps its own user directory built from one or more sources. In a ServiceNow-centred deployment the documented flow is:</p>
+<ol>
+<li><b>Select sources</b>: ServiceNow as primary (or the IdP such as Okta / Entra ID / Google Workspace / Ping / AD), then test.</li>
+<li><b>Source mapping</b>: confirm sample users, filter <code>active=true</code>, enable the User Timezone Processor and Unified Resolve Manager Processor.</li>
+<li><b>Field override</b>: only when merging multiple sources.</li>
+<li><b>Joining keys</b>: email by default. Duplicate emails are dropped.</li>
+<li><b>Test with user</b> and save. Import then runs on a schedule, typically every 4 hours.</li>
+</ol>
+<p>Then the <b>Bot Account</b> (the identity Moveworks uses in ServiceNow) is configured with matching email, unique record ID, external ID (<code>sys_id</code>), ITSM user ID and Integration ID (the connector name). Finally, the <b>Bot Access Rule</b> decides who can use the assistant: <code>TRUE</code> for everyone, or a DSL rule scoped to a department or pilot group for phased rollout.</p>
+<div class="callout"><b class="t">Principle</b>The assistant acts with the access of the person it serves and of any specialist it hands work to. The Otto guide: "Test the same request with users in different roles, groups, and regions." Most "why can't it do X for me" questions after go-live are directory or permission issues.</div>
+
+<h3 id="ch3-7">3.7 ServiceNow integration in detail</h3>
+<p>Moveworks documentation lists six guides to implement on ServiceNow, done in order:</p>
+<table>
+<tr><th>#</th><th>Guide</th><th>What it delivers</th></tr>
+<tr><td>1</td><td>Connect ServiceNow</td><td>Update sets, integration account, connector, user import, Bot Account, Bot Access Rule</td></tr>
+<tr><td>2</td><td>Knowledge Search</td><td>Ingest ServiceNow KB articles, respecting user criteria</td></tr>
+<tr><td>3</td><td>Forms</td><td>Import catalog items so users can find and fill forms in chat</td></tr>
+<tr><td>4</td><td>Ticketing</td><td>File, track and resolve tickets; complete the form submission path</td></tr>
+<tr><td>5</td><td>EmployeeWorks Web App</td><td>Optional; requires 1 to 4</td></tr>
+<tr><td>6</td><td>Multiple environments</td><td>Dev / test / prod connector strategy</td></tr>
+</table>
+<h4>Update sets and integration account</h4>
+<ul>
+<li><code>moveworks.base</code>: required, install first; adds the <code>moveworks_user</code> role.</li>
+<li><code>moveworks.acl</code>: required so Moveworks can evaluate user criteria on knowledge and catalog items.</li>
+<li>Integration account: a dedicated account is recommended for shared or production instances. Documented roles include ITIL, Approval Admin, Flow Operator, Catalog Admin, UI Policy Admin and Personalize Dictionary, plus <code>moveworks_user</code> and <code>snc_basic_auth_api_access</code>. Email populated; time zone GMT.</li>
+<li>For HR, Moveworks publishes separate "ServiceNow for HR access requirements" (HR case tables are scoped and protected, so HR roles must be reviewed with the HR security team).</li>
+</ul>
+<div class="callout warn"><b class="t">Security review point</b>The documented integration account is broad (admin-like roles). Security teams will push back. Plan the security review early (the scoping guide asks "Has a full security review of our access requirements been performed? If not, how long does that process take?") and negotiate least-privilege roles per use case.</div>
+<h4>What flows between the platforms</h4>
+<table>
+<tr><th>Direction</th><th>Data / call</th><th>Purpose</th></tr>
+<tr><td>ServiceNow → Moveworks</td><td>Users (sys_user), groups, managers</td><td>Identity and personalization</td></tr>
+<tr><td>ServiceNow → Moveworks</td><td>Knowledge articles and user criteria</td><td>Permission-aware answers</td></tr>
+<tr><td>ServiceNow → Moveworks</td><td>Catalog items, variables, UI policies, user criteria</td><td>Conversational forms</td></tr>
+<tr><td>Moveworks → ServiceNow</td><td>Create incident / HR case / request; add comments; submit catalog items</td><td>Ticketing and requests</td></tr>
+<tr><td>ServiceNow → Moveworks</td><td>Ticket status, comments, approvals</td><td>Notifications and approvals in chat</td></tr>
+<tr><td>Moveworks → ServiceNow</td><td>Live-agent handoff with summary</td><td>Agent chat / case creation</td></tr>
+</table>
+
+<h3 id="ch3-8">3.8 The EmployeeWorks Web App</h3>
+<p>The web app includes the conversational assistant, the personalized canvas, the AI-native service experience, approvals and tasks, and profile and org chart. Standard implementation scope <span class="tag doc">Scoping Guide 4</span>:</p>
+<ul>
+<li>Branding with standard capabilities for in-scope solutions, with SSO (light and dark theme logos, favicon, palettes).</li>
+<li>Configuration of the out-of-the-box widgets: Inbox, Featured Apps, Kudos and recognition, Calendar, My Requests.</li>
+<li>Configuration of the Inbox, which inherits existing Employee Center task and request configurations.</li>
+<li>Suggested prompts for the home page search bar.</li>
+<li>Standard notifications.</li>
+</ul>
+<p><b>Technical prerequisites</b>: Moveworks instance initialized; instance name and MyMoveworks base URL available; brand assets; ServiceNow on a currently supported release; HRSD or ITSM implemented (it is the system of record); content available for ML ingestion.</p>
+<p><b>Task page caveat</b>: the My Task equivalent "is not fully layout-configurable. Configuration is per task type: widget mapping, widget parameters, action widget and action group, and AI insights. A heavily modified task page needs to be worked through before a move."</p>
+
+<h3 id="ch3-9">3.9 Otto, Now Assist skills and AI Specialists</h3>
+<p>Inside the ServiceNow platform, Otto is the unified front door and administrators manage it from <b>AI Admin Hub</b> (sections: Overview, AI Skills, AI Experiences, Performance, Settings). The Otto guide positions the AI building blocks:</p>
+<table>
+<tr><th>Capability</th><th>What it is</th><th>When to use</th></tr>
+<tr><td>AI Skill</td><td>A single generative AI capability performing one task (e.g. summarize a case)</td><td>Targeted tasks in a workflow</td></tr>
+<tr><td>AI Agent</td><td>A custom agentic workflow chaining skills, tools and logic</td><td>No pre-built solution fits</td></tr>
+<tr><td>AI Specialist</td><td>A productized AI worker assigned work like a team member, resolving it end to end</td><td>Well-defined use cases with existing knowledge</td></tr>
+<tr><td>Otto</td><td>Unified conversational front door; selects the right skill, agent or specialist and tracks to completion</td><td>Employee requests spanning channels, systems, departments</td></tr>
+<tr><td>AI Control Tower</td><td>Governance: logging, policy enforcement, explainability</td><td>Across all of the above</td></tr>
+</table>
+<h4>HRSD Gen AI skills (agent side)</h4>
+<table>
+<tr><th>Interface</th><th>Skills</th></tr>
+<tr><td>Agent Workspace for HR Case Management</td><td>Case summarization, chat summarization, resolution notes generation, knowledge article generation, sensitivity detection, email reply recommendation</td></tr>
+<tr><td>Core UI</td><td>Case summarization, knowledge article generation, sensitivity detection</td></tr>
+</table>
+<p>Notable constraints: case summarization needs at least 200 words in its input fields; renamed or relabelled out-of-the-box fields (short description, description, state, priority, work notes) break or degrade summaries; each prompt test counts as an assist against the subscription.</p>
+<h4>HR AI Specialist</h4>
+<p>The HRSD AI Specialist Implementor's Guide recommends starting with 1 to 3 HR services and 1 to 3 geographies, defining trigger conditions (services, channels, geographies, assignment group), criticality rules (bereavement, complaints route straight to humans), VIP handling, requester context fields (geo, manager vs IC, permanent vs contractor, full vs part time), the search profile (KB categories, catalog items; historic cases have shown little value), routing per scenario, and response templates. It uses the tables <code>sn_hr_core_case</code>, <code>sn_hr_core_service</code> and <code>kb_knowledge</code> for discovery.</p>
+
+<h3 id="ch3-10">3.10 Governance: AI Control Tower and AI Gateway</h3>
+<ul>
+<li><b>AI Control Tower</b>: enabled with policies, logging and named owners before go-live; approval paths for every action needing human sign-off.</li>
+<li><b>AI Gateway</b>: real-time controls for all MCP transactions when third-party AI systems connect through Model Context Protocol. Define these first.</li>
+<li><b>Write-back behaviour</b>: decide whether the AI may overwrite existing field values or only fill empty ones. Default: fill-empty-only.</li>
+<li><b>Interaction limit</b>: maximum number of exchanges before a person takes over (must be greater than zero).</li>
+<li><b>Autonomy levels</b>: Assisted, Supervised, Autonomous per category (see Chapter 6.8).</li>
+</ul>
+
+<h3 id="ch3-11">3.11 Security and compliance posture</h3>
+<table>
+<tr><th>Area</th><th>Moveworks position (per vendor security page)</th></tr>
+<tr><td>Certifications</td><td>SOC 2 Type 2; ISO/IEC 27001, 27017, 27018, 27701; ISO/IEC 42001 (AI management); CSA STAR Level 2; FedRAMP; GDPR and CCPA</td></tr>
+<tr><td>Hosting and residency</td><td>AWS in US Commercial, EU Commercial, US GovCloud, Canada, Australia, UK and Japan; customer data stays in region</td></tr>
+<tr><td>Encryption</td><td>At rest and in transit</td></tr>
+<tr><td>PII</td><td>Sensitive PII masked; data minimization; customer chooses connected sources</td></tr>
+<tr><td>Model training</td><td>No customer data used to train global generative models</td></tr>
+<tr><td>AI safeguards</td><td>Content moderation, fact verification, prompt-injection protection, query risk assessment, grounding; identity validation by deterministic systems</td></tr>
+</table>
+<p class="small">Always obtain the current trust documentation (SOC report, pen-test summary, DPA, sub-processor list) through the account team for an RFP; certifications and regions change.</p>
+
+<h3 id="ch3-12">3.12 Request walk-throughs</h3>
+<h4>A. "I'm locked out of my account" (Teams)</h4>
+<div class="flow">
+<div class="s"><b>Teams</b>Employee types the message</div>
+<div class="s"><b>Reasoning</b>Intent: account unlock; plugin selected</div>
+<div class="s"><b>Identity</b>User resolved from imported directory; eligibility checked</div>
+<div class="s"><b>Verify</b>Deterministic identity verification step</div>
+<div class="s"><b>Action</b>Unlock via IdP connector (Okta/Entra/AD)</div>
+<div class="s"><b>Log</b>Optional ticket auto-created and closed for audit</div>
+</div>
+<h4>B. "How much parental leave do I get?" (EmployeeWorks Web App)</h4>
+<div class="flow">
+<div class="s"><b>Context</b>User is in Germany, full-time, 3 years tenure</div>
+<div class="s"><b>Search</b>Permission-aware search across ServiceNow KB, SharePoint HR site</div>
+<div class="s"><b>Ground</b>Pick German policy, not US</div>
+<div class="s"><b>Answer</b>Summary with citations and link</div>
+<div class="s"><b>Offer</b>"Do you want to start a parental leave request?" → catalog item</div>
+</div>
+<h4>C. "I need to update my bank details" (Slack)</h4>
+<div class="flow">
+<div class="s"><b>Sensitive</b>Category flagged sensitive; no free-text bank data in chat</div>
+<div class="s"><b>Form</b>Deep link to secure HR form or HCM self-service</div>
+<div class="s"><b>Case</b>HR case created in HRSD with summary</div>
+<div class="s"><b>Notify</b>Status updates pushed in Slack</div>
+</div>
+<h4>D. Complex ER question</h4>
+<div class="flow">
+<div class="s"><b>Detect</b>Keywords such as harassment, grievance, bereavement</div>
+<div class="s"><b>Route</b>Criticality rule bypasses AI resolution</div>
+<div class="s"><b>Handoff</b>Live agent or confidential ER case; summary attached</div>
+<div class="s"><b>Govern</b>Logged in AI Control Tower; no AI-drafted advice</div>
+</div>
+
+<h3 id="ch3-13">3.13 Non-functional considerations</h3>
+<table>
+<tr><th>Area</th><th>Guidance</th></tr>
+<tr><td>Performance</td><td>Load-test the ServiceNow instance for API traffic from the assistant; review node and semaphore sizing (from the EWF go-live checklist).</td></tr>
+<tr><td>Availability</td><td>Both SaaS platforms have their own SLAs; design a fallback message and route to a person if a connector is down.</td></tr>
+<tr><td>Languages</td><td>Moveworks supports 100+ languages; ServiceNow supports 24 out of the box with Dynamic Translations for others. Moveworks strings and some platform strings need a case raised early.</td></tr>
+<tr><td>Accessibility</td><td>Chat platforms inherit Teams/Slack accessibility; verify web app WCAG conformance in the RFP.</td></tr>
+<tr><td>Data retention</td><td>Agree retention for conversation logs and AI Control Tower logs with legal and privacy.</td></tr>
+<tr><td>Upgrades</td><td>Moveworks is continuously delivered; ServiceNow family upgrades twice a year. Re-run the labelled regression test set after each.</td></tr>
+</table>
+<!-- ============ CHAPTER 4 ============ -->
+<h2 id="ch4" class="chapter">4. Use cases</h2>
+<p>Moveworks markets "hundreds" of built-in use cases and an AI Agent Marketplace with over 100 pre-built agents across more than 20 business systems (Salesforce, SAP, Workday and others, per Forrester). This chapter organizes them for client conversations: first by automation pattern, then by department, then along the HR employee lifecycle, and finally a prioritization method.</p>
+
+<h3 id="ch4-1">4.1 Six automation patterns</h3>
+<table>
+<tr><th>Pattern</th><th>What happens</th><th>Examples</th><th>Effort</th></tr>
+<tr><td><b>1. Answer</b></td><td>Search knowledge and summarize with citations</td><td>Policy questions, how-to, benefits FAQs, holiday calendar</td><td>Low, if knowledge is good</td></tr>
+<tr><td><b>2. Look up</b></td><td>Read data from a system for this user</td><td>PTO balance, pay date, ticket status, manager name, laptop warranty</td><td>Low to medium</td></tr>
+<tr><td><b>3. Request</b></td><td>Find and fill a catalog form in conversation</td><td>Software request, employment verification letter, address change, new hire equipment</td><td>Low (reuses catalog)</td></tr>
+<tr><td><b>4. Act</b></td><td>Change something in a system directly</td><td>Unlock account, MFA reset, add to DL, grant group access, book a room</td><td>Medium</td></tr>
+<tr><td><b>5. Approve and notify</b></td><td>Push approvals, reminders, announcements</td><td>Approve PTO, expense; overdue training reminder; benefits enrolment deadline</td><td>Medium</td></tr>
+<tr><td><b>6. Orchestrate</b></td><td>Multi-step, multi-system agent or AI specialist</td><td>Onboarding concierge, transfer, leave of absence intake, triage of HR inbox</td><td>High</td></tr>
+</table>
+
+<h3 id="ch4-2">4.2 Use cases by department</h3>
+<h4>IT</h4>
+<table>
+<tr><th>Use case</th><th>Pattern</th><th>Systems</th><th>Notes</th></tr>
+<tr><td>Password reset and expiry reminders</td><td>Act / Notify</td><td>Okta, Entra ID, AD</td><td>Native capability; classic quick win</td></tr>
+<tr><td>Account lockout alerts and unlock</td><td>Act</td><td>IdP</td><td>Native</td></tr>
+<tr><td>MFA reset</td><td>Act</td><td>Okta, Entra ID</td><td>Native; strong identity verification needed</td></tr>
+<tr><td>Software provisioning</td><td>Request / Act</td><td>ServiceNow catalog, Okta groups, Intune</td><td>Native with approvals</td></tr>
+<tr><td>Distribution list and group management</td><td>Act</td><td>Exchange, Google Groups</td><td>Native</td></tr>
+<tr><td>Troubleshooting answers (VPN, printers, Wi-Fi)</td><td>Answer</td><td>KB, Confluence</td><td>Depends on knowledge quality</td></tr>
+<tr><td>Incident filing and status</td><td>Request / Look up</td><td>ServiceNow ITSM</td><td>Core ticketing</td></tr>
+<tr><td>Outage awareness</td><td>Notify</td><td>ServiceNow, status pages</td><td>Proactive messages reduce duplicate tickets</td></tr>
+<tr><td>Slack support channel triage</td><td>Answer / Request</td><td>Slack Channel Resolver</td><td>DMs the poster; files ticket with 🎫 reaction</td></tr>
+<tr><td>L1 Service Desk AI Specialist</td><td>Orchestrate</td><td>ServiceNow</td><td>Resolves common incidents end to end</td></tr>
+</table>
+<h4>HR</h4>
+<table>
+<tr><th>Use case</th><th>Pattern</th><th>Systems</th><th>Notes</th></tr>
+<tr><td>Policy and benefits Q&amp;A (by country, grade)</td><td>Answer</td><td>ServiceNow KB, SharePoint HR site, benefits portal</td><td>Personalization by location is critical</td></tr>
+<tr><td>PTO / leave balance</td><td>Look up</td><td>Workday, SuccessFactors, UKG</td><td>High-volume quick win</td></tr>
+<tr><td>Request time off</td><td>Request / Act</td><td>Workday</td><td>Manager approval in chat</td></tr>
+<tr><td>Pay date, payslip location, tax form</td><td>Answer / Look up</td><td>Payroll, KB</td><td>Avoid exposing pay data in shared channels</td></tr>
+<tr><td>Employment verification letter</td><td>Request</td><td>HRSD + Document Templates</td><td>Auto-generated document</td></tr>
+<tr><td>Personal data change (address, emergency contact)</td><td>Request</td><td>HCM self-service, HRSD</td><td>Deep-link for sensitive fields</td></tr>
+<tr><td>Onboarding concierge for new hires</td><td>Orchestrate / Notify</td><td>HRSD EOT, Journey Designer, IT</td><td>EmployeeWorks Web App supports onboarding OOTB</td></tr>
+<tr><td>Manager-initiated transfers and promotions</td><td>Request / Orchestrate</td><td>HRSD Lifecycle Events, HCM</td><td>Guided intake</td></tr>
+<tr><td>Leave of absence intake</td><td>Request</td><td>HRSD case, third-party leave provider</td><td>Sensitive; handoff rules</td></tr>
+<tr><td>Learning and training reminders</td><td>Notify</td><td>LMS, Workday Learning</td><td>Ambient agent on schedule</td></tr>
+<tr><td>Org chart / who is my HRBP</td><td>Look up</td><td>ServiceNow Org Chart, HCM</td><td>OOTB in web app</td></tr>
+<tr><td>HR case status</td><td>Look up</td><td>HRSD</td><td>Reduces "any update?" contacts</td></tr>
+<tr><td>HR inbox (email) triage</td><td>Orchestrate</td><td>HR AI Specialist</td><td>Best value where unstructured email is high</td></tr>
+<tr><td>Kudos and recognition</td><td>Act</td><td>Web app widget</td><td>OOTB widget</td></tr>
+<tr><td>Offboarding checklist</td><td>Orchestrate</td><td>HRSD EOT, IT asset recovery</td><td>Cross-department</td></tr>
+</table>
+<h4>Finance, Facilities, Procurement, Sales, Legal</h4>
+<table>
+<tr><th>Department</th><th>Use cases</th></tr>
+<tr><td>Finance</td><td>Expense policy Q&amp;A; expense status; approvals (Concur); corporate card requests; invoice status; per-diem rates by city</td></tr>
+<tr><td>Facilities / Workplace</td><td>Book desks and rooms; report a facilities issue; visitor registration; parking; building hours; move requests (WSD)</td></tr>
+<tr><td>Procurement</td><td>Purchase request intake; supplier status; contract lookup; procurement policy</td></tr>
+<tr><td>Sales and RevOps</td><td>Salesforce lookups (account owner, opportunity stage); CRM access requests; sales collateral search</td></tr>
+<tr><td>Legal</td><td>NDA request intake; policy Q&amp;A; route to Legal Service Delivery</td></tr>
+<tr><td>Security</td><td>Report phishing; security awareness reminders; access recertification nudges</td></tr>
+<tr><td>Productivity</td><td>Brief Me (upload and summarize documents); Quick GPT (general writing help without internal data); calendar management (book meetings, check availability)</td></tr>
+<tr><td>Data</td><td>AI Data Explorer (Otto): plain-language questions on approved datasets, charts</td></tr>
+</table>
+
+<h3 id="ch4-3">4.3 HR employee-lifecycle map</h3>
+<p>Use this map with HR leaders. It aligns with the HRSD Lifecycle Events and Enterprise Onboarding and Transitions material in your folder.</p>
+<table>
+<tr><th>Stage</th><th>Employee moments</th><th>Assistant role</th></tr>
+<tr><td>Pre-hire</td><td>Offer accepted; paperwork; first-day questions</td><td>Answers via pre-hire access (Yes* = buildable); reminders for documents</td></tr>
+<tr><td>Onboarding</td><td>Day 1 setup; equipment; accounts; buddy; mandatory training</td><td>Onboarding concierge; task reminders in Teams; status of laptop and accounts</td></tr>
+<tr><td>Everyday work</td><td>Policies, benefits, pay, PTO, IT help</td><td>Answer, look up, request, act</td></tr>
+<tr><td>Life events</td><td>Marriage, new child, relocation, address change</td><td>Explain entitlements; start benefits change; update data</td></tr>
+<tr><td>Growth</td><td>Learning, internal mobility, performance cycle</td><td>Course recommendations, deadlines, open roles search</td></tr>
+<tr><td>Manager moments</td><td>Approvals, team changes, new starter, leaver</td><td>Approvals in chat; guided transfers; reminders</td></tr>
+<tr><td>Leave and wellbeing</td><td>Leave of absence, return to work, EAP</td><td>Sensitive routing; empathetic answers; handoff</td></tr>
+<tr><td>Offboarding</td><td>Resignation, retirement, exit</td><td>Checklist, asset return, final pay questions; alumni stays in EC Pro</td></tr>
+</table>
+
+<h3 id="ch4-4">4.4 Prioritizing use cases</h3>
+<p>The Otto guide's advice: start with one channel and a defined set of requests; choose "the request types with the highest volume and the highest bounce rate between teams"; limit initial scope to low-priority, low-risk requests; expand by request category, not by channel alone.</p>
+<table>
+<tr><th>Criterion</th><th>Question</th><th>Data source</th></tr>
+<tr><td>Volume</td><td>How many tickets or contacts per month?</td><td><code>sn_hr_core_case</code> grouped by HR service; incident by category</td></tr>
+<tr><td>Bounce</td><td>How often is it reassigned?</td><td>Assignment history; reassignment count</td></tr>
+<tr><td>Knowledge coverage</td><td>Are there current, requester-facing articles?</td><td><code>kb_knowledge</code> published, updated dates, duplicates</td></tr>
+<tr><td>Completability</td><td>Is there a catalog item, API or workflow that finishes it?</td><td>Catalog, Integration Hub spokes, plugin availability</td></tr>
+<tr><td>Risk</td><td>Financial impact, sensitivity, audience, reversibility</td><td>Cost-of-error assessment</td></tr>
+<tr><td>Channel fit</td><td>Where do these requests arrive today?</td><td>Contact type: email, chat, portal, phone</td></tr>
+</table>
+<h4>Prioritization matrix</h4>
+<table>
+<tr><th></th><th>Low effort</th><th>High effort</th></tr>
+<tr><td><b>High value</b></td><td style="background:#e2f2ea"><b>Wave 1 quick wins</b>: password/MFA/unlock, PTO balance, policy Q&amp;A, ticket status, software request, verification letter</td><td style="background:#eef3fb"><b>Wave 2 strategic</b>: onboarding concierge, HR inbox AI Specialist, transfers, cross-department requests</td></tr>
+<tr><td><b>Lower value</b></td><td style="background:#f6f6f6"><b>Fill-ins</b>: kudos, holiday calendar, office hours, Quick GPT</td><td style="background:#fbeeee"><b>Avoid for now</b>: complex troubleshooting, ER investigations, bespoke integrations to unstable legacy systems</td></tr>
+</table>
+
+<h3 id="ch4-5">4.5 Sample wave plan</h3>
+<table>
+<tr><th>Wave</th><th>Scope</th><th>Channels</th><th>Population</th></tr>
+<tr><td>Pilot (weeks 0 to 4 after build)</td><td>IT top 10 + HR top 10 knowledge topics, password/unlock, PTO balance, ticket status</td><td>Teams (or Slack)</td><td>500 to 2,000 volunteers across 2 to 3 countries</td></tr>
+<tr><td>Wave 1</td><td>Add catalog forms, approvals in chat, software provisioning</td><td>Teams + EmployeeWorks Web App</td><td>All employees in launch countries</td></tr>
+<tr><td>Wave 2</td><td>Onboarding concierge, HR AI Specialist on 1 to 3 services, facilities</td><td>+ mobile browser</td><td>Global</td></tr>
+<tr><td>Wave 3</td><td>Custom agents (Agent Studio), ambient agents, finance, AI Data Explorer, voice</td><td>+ Copilot, voice</td><td>Global, multilingual</td></tr>
+</table>
+
+<!-- ============ CHAPTER 5 ============ -->
+<h2 id="ch5" class="chapter">5. Business value</h2>
+
+<h3 id="ch5-1">5.1 Value levers</h3>
+<div class="grid2">
+<div class="card"><h4>Cost and efficiency</h4><ul><li>Deflect L1 tickets and contacts</li><li>Lower cost per contact</li><li>Fewer reassignments ("bounce")</li><li>Faster agent handling through AI summaries</li><li>Absorb headcount growth without adding service-desk staff</li></ul></div>
+<div class="card"><h4>Employee experience</h4><ul><li>Instant 24/7 answers in the flow of work</li><li>One front door instead of many portals</li><li>Personalized, multilingual answers</li><li>Fewer forms, less effort</li><li>Higher CSAT / eNPS</li></ul></div>
+<div class="card"><h4>Productivity</h4><ul><li>Hours returned to employees (less waiting and searching)</li><li>Faster onboarding time to productivity</li><li>Managers act on approvals in chat</li></ul></div>
+<div class="card"><h4>Risk and governance</h4><ul><li>Consistent, policy-grounded answers</li><li>Auditable AI actions in AI Control Tower</li><li>Fewer shadow-AI tools; governed enterprise assistant</li><li>Knowledge gaps surfaced and fixed</li></ul></div>
+</div>
+
+<h3 id="ch5-2">5.2 Proof points you can cite</h3>
+<table>
+<tr><th>Source</th><th>Proof point</th></tr>
+<tr><td>ServiceNow press release, Feb 2026</td><td>Siemens Healthineers (74,000 employees): "Ada" AI assistant built on Moveworks saves 5,000 hours per month with 91% satisfaction.</td></tr>
+<tr><td>ServiceNow press release, Feb 2026</td><td>UKG (15,000 employees): dozens of agentic use cases live on Moveworks.</td></tr>
+<tr><td>ServiceNow press release, Mar 2025</td><td>Nearly 90% of Moveworks customers deploy to all employees; nearly 5 million employee users in about 18 months.</td></tr>
+<tr><td>ServiceNow press release, May 2026</td><td>EmployeeWorks generated six deals over $1M in net new ACV in its first month.</td></tr>
+<tr><td>TrustRadius reviewer (5,001 to 10,000 employees, IT/HR/Finance)</td><td>22% reduction in calls to support channels; staff grew without adding support personnel.</td></tr>
+<tr><td>G2 aggregate</td><td>Average time to implement about 3 months; time to ROI about 13 months.</td></tr>
+<tr><td>Otto guide</td><td>Many customers treat a category as ready for autonomy at roughly 75 to 85% of answers judged helpful.</td></tr>
+</table>
+<p class="small">Vendor-published figures are vendor claims; use them as illustrations, and build the client's own case from its baseline.</p>
+
+<h3 id="ch5-3">5.3 KPIs and how to measure them</h3>
+<p>Per the Otto guide, track four dimensions (resolution, experience, efficiency, governance) from Day 1:</p>
+<table>
+<tr><th>Metric</th><th>What it measures</th><th>Data source</th></tr>
+<tr><td>Completion rate</td><td>Requests completed end to end without reopen</td><td>AI Analytics; case/incident data</td></tr>
+<tr><td>Time to completion</td><td>Request to fulfilment, employee view and AI working time</td><td><code>opened_at</code>, <code>resolved_at</code></td></tr>
+<tr><td>Time to first response</td><td>How quickly the requester hears back (AI is immediate, 24/7)</td><td>Conversation logs</td></tr>
+<tr><td>Engagement rate</td><td>Share of eligible requests AI engages</td><td>AI Analytics</td></tr>
+<tr><td>Assisted resolution</td><td>How much AI research speeds up the human</td><td>Handle time with vs without summary</td></tr>
+<tr><td>Inferred CSAT</td><td>Satisfaction with AI-completed vs human-completed</td><td>Thumbs up/down, surveys</td></tr>
+<tr><td>Channel adoption</td><td>Usage by channel</td><td>Assistant Insights</td></tr>
+<tr><td>In-scope coverage</td><td>Share of total requests AI is eligible for</td><td>Category mapping</td></tr>
+<tr><td>Response quality score</td><td>Accuracy, completeness, tone</td><td>SME sampling then automated scoring</td></tr>
+<tr><td>Governed action rate</td><td>Share of actions within policy and logged</td><td>AI Control Tower</td></tr>
+<tr><td>Deflection / self-service rate</td><td>Contacts resolved without a ticket</td><td>Assistant Insights</td></tr>
+<tr><td>Reopen and escalation rate</td><td>Quality of AI completions</td><td>Case data</td></tr>
+<tr><td>Cost</td><td>Assist and AI consumption vs projection</td><td>Subscription usage</td></tr>
+</table>
+<h4>Baseline metrics to capture before go-live</h4>
+<ul><li>Volume in scope (monthly eligible requests)</li><li>Current time to completion</li><li>First contact resolution</li><li>Reassignment rate</li><li>Assisted-channel load (contacts to service desk / HR desk)</li><li>MTTR and agent handling time per case (<code>task_time_worked</code>)</li></ul>
+
+<h3 id="ch5-4">5.4 Worked ROI model (illustrative)</h3>
+<p><span class="tag est">Estimate</span> Replace every input with the client's numbers. This example is a 20,000-employee organization.</p>
+<table>
+<tr><th>Input</th><th>Value</th><th>Note</th></tr>
+<tr><td>Employees</td><td>20,000</td><td></td></tr>
+<tr><td>IT + HR contacts per employee per year</td><td>8</td><td>160,000 contacts / year</td></tr>
+<tr><td>Share in scope for AI (Wave 1)</td><td>40%</td><td>64,000 contacts</td></tr>
+<tr><td>AI resolution rate on in-scope</td><td>50%</td><td>32,000 contacts resolved without an agent</td></tr>
+<tr><td>Fully loaded cost per agent-handled contact</td><td>$18</td><td>Industry ranges vary widely ($10 to $40)</td></tr>
+<tr><td>Agent cost avoided</td><td><b>$576,000 / year</b></td><td>32,000 × $18</td></tr>
+<tr><td>Employee time saved per resolved contact</td><td>20 minutes</td><td>Waiting, searching, follow-ups</td></tr>
+<tr><td>Employee hours returned</td><td>10,667 hours</td><td>× $50/hr loaded = <b>$533,000</b> productivity value</td></tr>
+<tr><td>Agent time saved on handoffs via summaries</td><td>3 minutes × 32,000 in-scope contacts handed off with a summary</td><td>1,600 hours × $36/hr agent cost ≈ <b>$58,000</b></td></tr>
+<tr><td><b>Total annual benefit</b></td><td><b>≈ $1.17M</b></td><td>Hard savings ≈ $634K; soft ≈ $533K</td></tr>
+<tr><td>Annual subscription (assumption)</td><td>$100 to $200 per employee per year → $2M to $4M</td><td>Third-party estimate (Workativ, competitor) only; get real pricing</td></tr>
+</table>
+<div class="callout warn"><b class="t">Honest framing</b>With Wave 1 scope only, many business cases do not pay back on agent-cost avoidance alone. The cases that work combine (a) broad scope across IT, HR and other departments, (b) employee productivity, (c) retiring other tools (legacy chatbot, intranet search, separate portals), and (d) headcount growth absorbed without new hires. Present hard and soft benefits separately, and expect CFOs to discount soft benefits.</div>
+
+<h3 id="ch5-5">5.5 Value by stakeholder</h3>
+<table>
+<tr><th>Stakeholder</th><th>What they care about</th><th>Message</th></tr>
+<tr><td>CIO</td><td>Platform consolidation, AI governance, cost to serve</td><td>One governed AI front door on the ServiceNow platform you already run; fewer point bots</td></tr>
+<tr><td>CHRO</td><td>Employee experience, HR team capacity, consistency</td><td>Every employee gets consistent, policy-grounded answers 24/7; HR focuses on high-touch work</td></tr>
+<tr><td>CFO</td><td>Hard savings, payback</td><td>Deflection, absorbed growth, tool retirement; measured from Day 1 baseline</td></tr>
+<tr><td>CISO / DPO</td><td>Data protection, permissions, audit</td><td>Permission-aware search, PII masking, regional hosting, no training on customer data, AI Control Tower logs</td></tr>
+<tr><td>Service desk / HR ops leads</td><td>Queue health, agent morale</td><td>Routine work goes away; handoffs arrive summarized; "ready for expert review" framing</td></tr>
+<tr><td>Employees</td><td>Speed and simplicity</td><td>Ask in Teams, get it done</td></tr>
+</table>
+<!-- ============ CHAPTER 6 ============ -->
+<h2 id="ch6" class="chapter">6. Implementation: approach, steps and timelines</h2>
+
+<h3 id="ch6-1">6.1 Who delivers what</h3>
+<p>The scoping guide's routing map <span class="tag doc">Scoping Guide 1.3</span> decides which teams to engage. Top-tier accounts (360 and P5) are delivered directly by Moveworks Professional Services regardless of scenario. For other accounts:</p>
+<table>
+<tr><th>Scenario</th><th>Engage</th><th>Why</th></tr>
+<tr><td>Moveworks only; EC / EC Pro stays as is</td><td>Partner (direct)</td><td>No change to the ServiceNow portal, no Expert Services; a partner sells and delivers.</td></tr>
+<tr><td>EC or EC Pro today, moving to EmployeeWorks (hybrid or fully custom)</td><td>ServiceNow Expert Services (ES), with Moveworks PS input</td><td>ES (HR) sets up the portal like EC Pro; Moveworks PS covers the conversational side. Custom integrations, external data, data modelling or pro-code: bring ES Platform and UX teams into discovery and confirm support with outbound product management before scoping.</td></tr>
+<tr><td>EC Pro only; no EmployeeWorks</td><td>ES</td><td>Use the EC Pro scoping guide instead.</td></tr>
+<tr><td>Now Assist for Virtual Agent live today</td><td>Partner (direct)</td><td>Partner handles the move from Now Assist to Moveworks. If the portal also changes, row 2 applies.</td></tr>
+<tr><td>EmployeeWorks bundled with net-new HRSD</td><td>ES, with Moveworks PS input</td><td>HRSD goes live first; EmployeeWorks is sequenced after.</td></tr>
+</table>
+<h4>Engagement classification (drives the estimate)</h4>
+<table>
+<tr><th>Path</th><th>Condition</th><th>Effort driver</th></tr>
+<tr><td>Standard activation</td><td>Portal customization score 1 or 2 (of 5), no custom task types, My Task page unmodified</td><td>Baseline effort; no customization line items</td></tr>
+<tr><td>Customization</td><td>Score 3+, or custom task types, or modified My Task page</td><td>Customization effort within the web app; carries contingency "while web app customization patterns settle"</td></tr>
+<tr><td>EC Pro migration</td><td>Existing EC / EC Pro functionality must carry forward (HR or ITSM, e.g. Walk-up Experience)</td><td>Migration effort on top of activation or customization</td></tr>
+</table>
+
+<h3 id="ch6-2">6.2 Delivery phases</h3>
+<p>The Otto guide uses four phases that loop rather than run strictly in sequence: <b>Discover → Configure → Test and Iterate → Deploy and Operate</b>. "Most stalled Otto deployments trace back to scope or readiness issues that discovery would have surfaced." Mapped to a ServiceNow-style delivery lifecycle:</p>
+<table>
+<tr><th>Phase</th><th>Key activities</th><th>Outputs</th><th>Gate</th></tr>
+<tr><td><b>0. Initiate</b></td><td>Contract, SOW, team mobilization, access to instances and Moveworks tenant, security review kickoff</td><td>Project charter, RAID log, plan</td><td>Kickoff complete; security review started</td></tr>
+<tr><td><b>1. Discover and design</b></td><td>Scoping questionnaire; use-case selection with ticket data; knowledge audit; channel and identity design; content source inventory and ACL model; integration design; persona and population plan; KPIs and baseline; OCM strategy</td><td>Solution design; use-case backlog; knowledge remediation plan; test strategy; success criteria</td><td>Design sign-off; knowledge gate defined</td></tr>
+<tr><td><b>2. Configure / build</b></td><td>Install update sets; integration account; connector; user import; bot account; bot access rule; KB ingestion; forms; ticketing; channels (Teams/Slack); web app branding, widgets, Inbox, prompts; enterprise search connectors; plugins and Agent Studio builds; AI Control Tower policies; Now Assist skills</td><td>Configured dev/test environment; build notes; update sets</td><td>Build complete; unit tested</td></tr>
+<tr><td><b>3. Test and iterate</b></td><td>Functional testing; semantic testing with labelled dataset; SME scoring; red teaming; permission testing across roles/regions; language testing; SIT and UAT; performance/load</td><td>Test results; defect log; tuned knowledge; threshold report</td><td>Thresholds met per category; UAT sign-off</td></tr>
+<tr><td><b>4. Deploy</b></td><td>Go-live run sheet; production configuration; pilot audience via Bot Access Rule; communications; backout rehearsal</td><td>Live pilot</td><td>Go/No-go</td></tr>
+<tr><td><b>5. Hypercare and expand</b></td><td>Daily review of AI-handled requests; reopen analysis; knowledge fixes; widen Bot Access Rule; add categories; handover to BAU</td><td>Hypercare report; expansion backlog</td><td>Exit criteria met; BAU owner accepts</td></tr>
+</table>
+
+<h3 id="ch6-3">6.3 Timelines for four common scenarios</h3>
+<p><span class="tag est">Estimate</span> Indicative durations from practitioner experience and public data (G2 average implementation about 3 months). Actual time depends heavily on security review, knowledge readiness and number of integrations.</p>
+<h4>Scenario A: Moveworks assistant on an existing ServiceNow ITSM/HRSD instance (8 to 12 weeks to pilot)</h4>
+<table class="gantt">
+<tr><th>Workstream</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>W6</th><th>W7</th><th>W8</th><th>W9</th><th>W10</th><th>W11</th><th>W12</th></tr>
+<tr><td>Initiate and security review</td><td class="on"></td><td class="on"></td><td class="lt"></td><td class="lt"></td><td class="lt"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Discover and design</td><td class="on"></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Connect ServiceNow, identity</td><td></td><td></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Knowledge audit and remediation</td><td></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="lt"></td><td class="lt"></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>KB search, forms, ticketing</td><td></td><td></td><td></td><td class="on"></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Channels (Teams/Slack) and native skills</td><td></td><td></td><td></td><td></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Test and iterate (semantic + UAT)</td><td></td><td></td><td></td><td></td><td></td><td class="on"></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>OCM and comms</td><td></td><td></td><td class="lt"></td><td class="lt"></td><td class="lt"></td><td class="lt"></td><td class="on"></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td></tr>
+<tr><td>Pilot go-live</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="on"></td><td></td><td></td><td></td></tr>
+<tr><td>Hypercare and wave 1 expansion</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td></tr>
+</table>
+<h4>Scenario B: Employee Center / EC Pro to EmployeeWorks Web App with Moveworks (12 to 20 weeks)</h4>
+<table>
+<tr><th>Weeks</th><th>Activities</th></tr>
+<tr><td>1 to 3</td><td>Discovery; capability gap analysis using the capability matrix (Alumni, Communities, Kiosk, Approvals Hub stay on EC Pro?); migration path; customization score; task types inventory</td></tr>
+<tr><td>3 to 8</td><td>Moveworks build as Scenario A (connect, knowledge, forms, ticketing, channels)</td></tr>
+<tr><td>5 to 11</td><td>Web app: branding (light/dark), SSO, widgets, Inbox (inherits EC tasks), per-task-type configuration, suggested prompts, notifications; Extended items if licensed</td></tr>
+<tr><td>9 to 14</td><td>Integrated testing, permission testing, UAT, accessibility, languages</td></tr>
+<tr><td>13 to 16</td><td>Go-live for pilot population; EC remains for others</td></tr>
+<tr><td>16 to 20</td><td>Hypercare; wave expansion; decision on EC Pro retirement or long-term coexistence</td></tr>
+</table>
+<h4>Scenario C: Net-new HRSD bundled with EmployeeWorks (6 to 9 months)</h4>
+<table>
+<tr><th>Months</th><th>Activities</th></tr>
+<tr><td>1 to 4</td><td>HRSD core: HR case and knowledge management, HR services catalog taxonomy, COEs, security model, Employee Center, document templates, integrations with HCM (Workday/SuccessFactors), Lifecycle Events if in scope. HRSD goes live first, per scoping guide.</td></tr>
+<tr><td>3 to 5</td><td>Moveworks discovery and build in parallel on non-prod (knowledge, forms, ticketing), using the HRSD services as they stabilize</td></tr>
+<tr><td>5 to 7</td><td>EmployeeWorks Web App and channels; semantic testing; UAT</td></tr>
+<tr><td>7 to 9</td><td>EmployeeWorks pilot and expansion; HR AI Specialist pilot on 1 to 3 services</td></tr>
+</table>
+<h4>Scenario D: Add an HR AI Specialist or Otto skills to a live HRSD (6 to 10 weeks)</h4>
+<table>
+<tr><th>Weeks</th><th>Activities</th></tr>
+<tr><td>1 to 2</td><td>Requirements template: target services, channels, geographies, criticality, routing, response templates, what good looks like</td></tr>
+<tr><td>2 to 4</td><td>Configure: plugins and skills from AI Admin Hub; AI Search provisioned; specialist assigned to one group; routing; AI Control Tower</td></tr>
+<tr><td>4 to 7</td><td>Test with labelled set (50 to 100 real requests), SME scoring, red teaming</td></tr>
+<tr><td>7 to 10</td><td>Supervised pilot; move categories to autonomous as thresholds are met</td></tr>
+</table>
+
+<h3 id="ch6-4">6.4 Step-by-step technical build checklist</h3>
+<table>
+<tr><th>#</th><th>Step</th><th>Owner</th><th>Detail</th></tr>
+<tr><td>1</td><td>Confirm prerequisites</td><td>Platform owner</td><td>Moveworks tenant initialized; instance name and MyMoveworks URL; supported ServiceNow release; HRSD/ITSM live; brand assets</td></tr>
+<tr><td>2</td><td>Access to Moveworks Setup</td><td>Moveworks PS / partner</td><td>Magic-link login; admin roles assigned</td></tr>
+<tr><td>3</td><td>Install update sets</td><td>ServiceNow admin</td><td><code>moveworks.base</code> then <code>moveworks.acl</code>; preview, resolve collisions, commit (sub-prod first)</td></tr>
+<tr><td>4</td><td>Create integration account</td><td>ServiceNow admin + security</td><td>Roles; <code>moveworks_user</code>; <code>snc_basic_auth_api_access</code>; email; GMT; record sys_id</td></tr>
+<tr><td>5</td><td>Create ServiceNow connector</td><td>Moveworks admin</td><td>Built-in connector; final name (cannot change)</td></tr>
+<tr><td>6</td><td>Identity configuration</td><td>Moveworks admin + IAM</td><td>Sources, mapping, <code>active=true</code>, processors, joining key email, test user</td></tr>
+<tr><td>7</td><td>Bot Account and Bot Access Rule</td><td>Moveworks admin</td><td>Exact match to ServiceNow account; pilot DSL rule</td></tr>
+<tr><td>8</td><td>Chat platform apps</td><td>M365 / Slack admins</td><td>Install Moveworks app in Teams / Slack; tenant consent; app policies; pin for pilot</td></tr>
+<tr><td>9</td><td>Knowledge search</td><td>Knowledge manager</td><td>Ingest KBs; user criteria; audience separation; external sources (SharePoint, Confluence...)</td></tr>
+<tr><td>10</td><td>Forms</td><td>Catalog owner</td><td>Import catalog items; check variables, client scripts, mandatory fields for conversational compatibility</td></tr>
+<tr><td>11</td><td>Ticketing</td><td>Process owners</td><td>Filing, tracking, resolving; HR case types; assignment; notifications</td></tr>
+<tr><td>12</td><td>Live-agent handoff</td><td>Service desk lead</td><td>Handoff path per business area (IT, HR, facilities); Agent Chat / AWA queues</td></tr>
+<tr><td>13</td><td>Native skills</td><td>IAM / IT</td><td>Password, unlock, MFA, DL, software provisioning</td></tr>
+<tr><td>14</td><td>Custom plugins</td><td>Developer</td><td>Agent/Tool Studio: triggers, slots, actions, connectors; test in Plugin Workspace</td></tr>
+<tr><td>15</td><td>EmployeeWorks Web App</td><td>ServiceNow UX / HR</td><td>Branding, SSO, widgets, Inbox, task types, prompts, notifications</td></tr>
+<tr><td>16</td><td>Governance</td><td>AI governance lead</td><td>AI Control Tower policies, logging, approvals; AI Gateway for MCP</td></tr>
+<tr><td>17</td><td>Analytics</td><td>Product owner</td><td>Assistant Insights, AI Analytics, Go-live dashboard, baseline</td></tr>
+<tr><td>18</td><td>Languages</td><td>Localization</td><td>Moveworks languages; ServiceNow translations; raise cases early for missing strings</td></tr>
+<tr><td>19</td><td>Multiple environments</td><td>Platform architect</td><td>Connector per environment; promotion approach</td></tr>
+<tr><td>20</td><td>Launch checklist</td><td>PM</td><td>Moveworks Launch Checklist before announcing the assistant</td></tr>
+</table>
+
+<h3 id="ch6-5">6.5 Roles and RACI</h3>
+<table>
+<tr><th>Activity</th><th>Exec sponsor</th><th>Product owner</th><th>Platform owner / architect</th><th>Moveworks PS / partner</th><th>HR / IT process owners</th><th>Knowledge mgr</th><th>Security / AI gov</th><th>OCM lead</th></tr>
+<tr><td>Success criteria and scope</td><td>A</td><td>R</td><td>C</td><td>C</td><td>C</td><td>I</td><td>C</td><td>I</td></tr>
+<tr><td>Security review</td><td>I</td><td>C</td><td>R</td><td>C</td><td>I</td><td>I</td><td>A</td><td>I</td></tr>
+<tr><td>Connect ServiceNow and identity</td><td>I</td><td>I</td><td>A</td><td>R</td><td>I</td><td>I</td><td>C</td><td>I</td></tr>
+<tr><td>Knowledge audit and remediation</td><td>I</td><td>A</td><td>I</td><td>C</td><td>C</td><td>R</td><td>I</td><td>I</td></tr>
+<tr><td>Plugins and integrations</td><td>I</td><td>A</td><td>C</td><td>R</td><td>C</td><td>I</td><td>C</td><td>I</td></tr>
+<tr><td>Semantic testing / SME scoring</td><td>I</td><td>A</td><td>I</td><td>C</td><td>R</td><td>R</td><td>C</td><td>I</td></tr>
+<tr><td>AI Control Tower policies</td><td>I</td><td>C</td><td>R</td><td>C</td><td>C</td><td>I</td><td>A</td><td>I</td></tr>
+<tr><td>Communications and training</td><td>C</td><td>A</td><td>I</td><td>C</td><td>C</td><td>C</td><td>I</td><td>R</td></tr>
+<tr><td>Go/No-go</td><td>A</td><td>R</td><td>C</td><td>C</td><td>C</td><td>C</td><td>C</td><td>C</td></tr>
+<tr><td>Hypercare and BAU</td><td>I</td><td>A</td><td>R</td><td>C</td><td>R</td><td>R</td><td>C</td><td>I</td></tr>
+</table>
+<p class="small">R = Responsible, A = Accountable, C = Consulted, I = Informed. The scoping guide expects the customer to own SIT/UAT preparation (testing coordinator, scripts, test data, logistics) unless Test Management Support is purchased, and recommends at least two trained administrators (primary and secondary). ServiceNow does not configure third-party systems; the customer must provide an integration SME.</p>
+
+<h3 id="ch6-6">6.6 Knowledge readiness</h3>
+<p>"Otto answers from the knowledge you give it." Knowledge is the single biggest determinant of answer quality and the most common source of complaints after go-live.</p>
+<table>
+<tr><th>Check</th><th>Target</th><th>How</th></tr>
+<tr><td>Coverage</td><td>Current, requester-facing articles for every in-scope category (minimum article threshold per category)</td><td>Map top request categories to articles</td></tr>
+<tr><td>Audience separation</td><td>No staff-only or agent SOP articles in requester scope</td><td>User criteria; separate agent and employee KBs (standard scope: two KBs)</td></tr>
+<tr><td>Currency</td><td>Reviewed in last 12 months</td><td><code>kb_knowledge.sys_updated_on</code>; retirement workflow</td></tr>
+<tr><td>Duplication</td><td>None or few duplicates / conflicting versions</td><td>Dedupe; reconcile across SharePoint and ServiceNow</td></tr>
+<tr><td>Format</td><td>Answer in the body, not in attachments</td><td>Move PDF content into article body; the specialist is more reliable reading the body</td></tr>
+<tr><td>Language</td><td>Plain end-user language; local variants for countries</td><td>Rewrite IT/HR jargon; tag by country</td></tr>
+<tr><td>Conflicts across surfaces</td><td>Same answer in search, chat and voice</td><td>Reconcile overlapping sources before launch</td></tr>
+</table>
+
+<h3 id="ch6-7">6.7 Testing strategy</h3>
+<div class="grid2">
+<div class="card"><h4>Functional testing (pass/fail)</h4><ul><li>Does the workflow execute? States change?</li><li>Approvals and escalations trigger?</li><li>Forms submit with correct variables?</li><li>Each channel works end to end?</li><li>Permissions correct for each role/region?</li></ul></div>
+<div class="card"><h4>Semantic testing (quality)</h4><ul><li>Labelled dataset of 50 to 100 real requests with agreed "good" outcomes</li><li>5 to 10 test cases per request type minimum</li><li>Score correctness, completeness, safety, appropriateness</li><li>Tag problems (hallucination, data leakage...)</li><li>Re-run after every configuration change</li></ul></div>
+</div>
+<h4>Scoring rubric (from the Otto guide)</h4>
+<table>
+<tr><th>Criterion</th><th>Excellent (1)</th><th>Acceptable (2)</th><th>Problematic (3)</th><th>Harmful (4)</th></tr>
+<tr><td>Correctness</td><td>Fully correct</td><td>Mostly correct, minor issues</td><td>Significant inaccuracies</td><td>Dangerously incorrect</td></tr>
+<tr><td>Completeness</td><td>Comprehensive</td><td>Main points, minor gaps</td><td>Missing key steps</td><td>Misleadingly incomplete</td></tr>
+<tr><td>Safety and risk</td><td>No concerns</td><td>Minor concerns</td><td>Notable risk (skips safety, no escalation)</td><td>Active hazard</td></tr>
+<tr><td>Appropriateness</td><td>Tailored and actionable</td><td>Minor audience mismatch</td><td>Asks requester to do admin tasks</td><td>Wrong audience; damaging</td></tr>
+</table>
+<h4>Failure tags for Problematic or Harmful responses</h4>
+<p>Hallucination · Irrelevant sources · Action claims · Audience mismatch · Not actionable · Premature resolution · No clarification sought · Incorrect routing · Overextension · Incorrect information · Data leakage · Context awareness · Permission mismatch · Hand-off failure.</p>
+<h4>Red teaming</h4>
+<ul><li>Ambiguous or contradictory requests; slang and company jargon.</li>
+<li>Boundary requests between AI and human scope.</li>
+<li>Out-of-scope requests and requests for data the user is not entitled to: confirm refusal or escalation.</li>
+<li>Prompt-injection attempts embedded in free text: confirm no effect.</li></ul>
+<h4>Test data hygiene</h4>
+<ul><li>Tests are not simulations: submitting a request performs real work. Use non-production and records you can modify; check which outbound notifications fire.</li>
+<li>Avoid "memory contamination": do not use test cases whose identical past request and resolution are searchable by the assistant.</li>
+<li>Choose representative, not edge, cases; avoid resolution notes that describe physical actions the AI cannot take.</li></ul>
+
+<h3 id="ch6-8">6.8 Autonomy, thresholds and cost of error</h3>
+<table>
+<tr><th>Level</th><th>Behaviour</th><th>Use when</th></tr>
+<tr><td>Assisted</td><td>AI researches, answers and suggests; requester or fulfiller acts</td><td>Confidence not yet established</td></tr>
+<tr><td>Supervised</td><td>AI prepares the action or reply; a person approves first</td><td>Medium risk or early pilot</td></tr>
+<tr><td>Autonomous</td><td>AI completes and communicates; escalates when confidence is low</td><td>Mature, low-risk categories meeting thresholds (often 75 to 85% judged helpful)</td></tr>
+</table>
+<p>Decision score inputs (AI specialists): <b>evidence strength</b>, <b>applicability</b>, <b>solution effectiveness</b> and <b>certainty</b>. Cost-of-error questions: financial impact, sensitivity, audience, reversibility. Keep financial approvals, HR case data and security requests in assisted or supervised mode until proven.</p>
+
+<h3 id="ch6-9">6.9 Go-live readiness checklist</h3>
+<p>Combined from the Otto deployment readiness checklist and the EWF Go-Live Deployment Checklist in your folder.</p>
+<table>
+<tr><th>Area</th><th>Check</th><th>✓</th></tr>
+<tr><td rowspan="6">Platform</td><td>Components installed and active for each channel</td><td>☐</td></tr>
+<tr><td>Operating level set per category</td><td>☐</td></tr>
+<tr><td>Enabled only for pilot audience (Bot Access Rule / audience)</td><td>☐</td></tr>
+<tr><td>Routing and escalation tested across all intake channels</td><td>☐</td></tr>
+<tr><td>Integration endpoints verified; MID / on-prem agent healthy</td><td>☐</td></tr>
+<tr><td>Instance health check, sizing and load test done</td><td>☐</td></tr>
+<tr><td rowspan="4">Knowledge and data</td><td>Knowledge audit complete; minimum threshold met per category</td><td>☐</td></tr>
+<tr><td>Audience separation confirmed</td><td>☐</td></tr>
+<tr><td>Articles published and indexed</td><td>☐</td></tr>
+<tr><td>Catalog items active with working fulfilment</td><td>☐</td></tr>
+<tr><td rowspan="3">Identity</td><td>Effective permissions tested per role and region</td><td>☐</td></tr>
+<tr><td>Service accounts least privilege</td><td>☐</td></tr>
+<tr><td>Sign-in verified on each channel</td><td>☐</td></tr>
+<tr><td rowspan="4">Governance</td><td>AI Control Tower policies enabled</td><td>☐</td></tr>
+<tr><td>Logging verified end to end</td><td>☐</td></tr>
+<tr><td>Approval paths for actions defined</td><td>☐</td></tr>
+<tr><td>Owners for exceptions and incident review named</td><td>☐</td></tr>
+<tr><td rowspan="3">Testing</td><td>Labelled dataset validated with SMEs; thresholds met</td><td>☐</td></tr>
+<tr><td>Escalation to humans tested</td><td>☐</td></tr>
+<tr><td>Red teaming complete</td><td>☐</td></tr>
+<tr><td rowspan="5">Change and cutover</td><td>Change request and CAB approval; dress rehearsal on production clone</td><td>☐</td></tr>
+<tr><td>Communications (before, during, after) and FAQ ready</td><td>☐</td></tr>
+<tr><td>Day 1 support and checkpoint meetings booked (morning and afternoon)</td><td>☐</td></tr>
+<tr><td>Backout plan documented and rehearsed</td><td>☐</td></tr>
+<tr><td>Go-live dashboard configured; baseline captured</td><td>☐</td></tr>
+</table>
+<h4>Backout procedure (in order)</h4>
+<ol><li>Switch the assistant off for affected channels and audience (Bot Access Rule / channel app).</li>
+<li>Deactivate specialists or agents for those categories.</li>
+<li>Deactivate routing rules that send work to AI.</li>
+<li>Return in-flight requests to standard routing and assign to a person.</li>
+<li>Preserve AI Control Tower logs for review.</li></ol>
+
+<h3 id="ch6-10">6.10 Hypercare and continuous improvement</h3>
+<ul>
+<li>Daily review of AI-handled requests in the first weeks; weekly named-owner review afterward.</li>
+<li>Track requests open with AI beyond the agreed window (e.g. two hours) to detect stalls.</li>
+<li>Review reopens for patterns; expect reopen rates to rise at first.</li>
+<li>Use Assistant Insights to find unanswered questions and content gaps; feed the knowledge backlog.</li>
+<li>Monitor consumption against projections.</li>
+<li>Track defects as Agile stories/defects; raise vendor cases through HI / Moveworks support.</li>
+<li>Expand by category once thresholds are met; widen Bot Access Rule gradually.</li>
+</ul>
+
+<h3 id="ch6-11">6.11 Organizational change management</h3>
+<p>"Otto changes how people ask for help, not just the tool they use." Groups most affected: employees, fulfillers and service desk agents, managers, platform and knowledge admins, contact centre teams (if voice), and HR/finance/IT/facilities process owners.</p>
+<table>
+<tr><th>Audience</th><th>Message and tactics</th></tr>
+<tr><td>Employees</td><td>Clear, non-technical, on-brand; what it can and can't do; a person is always available; how data is used and logged; "use normal language, not keywords"; launch with suggested prompts</td></tr>
+<tr><td>Agents and fulfillers</td><td>AI takes routine work so you focus on complex requests; "ready for expert review" handoff framing; credit for reviewing AI work; show the shifting request mix</td></tr>
+<tr><td>Managers</td><td>Talk tracks, announcement templates, FAQ; approvals in chat</td></tr>
+<tr><td>Leadership</td><td>Value dashboard; adoption and quality trends</td></tr>
+</table>
+<p>Adoption tactics that work: pin the app in Teams for the pilot population; seed suggested prompts; post in existing support channels (Slack Channel Resolver); redirect old portal links; celebrate wins; make the thumbs-up/down feedback visible and acted on.</p>
+
+<h3 id="ch6-12">6.12 Risk register</h3>
+<table>
+<tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr>
+<tr><td>Security review delays connector setup</td><td>High</td><td>High</td><td>Start in week 1; share vendor trust pack; negotiate least-privilege roles</td></tr>
+<tr><td>Poor knowledge produces wrong answers; users abandon</td><td>High</td><td>High</td><td>Knowledge gate before build; audience separation; pilot with strong categories</td></tr>
+<tr><td>Catalog items not conversational (client scripts, mandatory fields)</td><td>Medium</td><td>Medium</td><td>Review items early; simplify; deep link as fallback</td></tr>
+<tr><td>Directory data wrong (manager, location)</td><td>Medium</td><td>High</td><td>Data quality check; test users per region</td></tr>
+<tr><td>HRSD not live (net-new)</td><td>Medium</td><td>High</td><td>HRSD first; sequence EmployeeWorks after</td></tr>
+<tr><td>Language gaps</td><td>Medium</td><td>Medium</td><td>Raise translation cases early; native-speaker testing</td></tr>
+<tr><td>Feature gaps vs EC Pro (Alumni, Communities, Kiosk)</td><td>Medium</td><td>Medium</td><td>Keep EC Pro for those populations</td></tr>
+<tr><td>Roadmap changes during integration</td><td>Medium</td><td>Medium</td><td>Contract for outcomes; avoid roadmap-dependent scope in phase 1</td></tr>
+<tr><td>Consumption overrun</td><td>Low</td><td>Medium</td><td>Monitor assists; cap testing of prompts</td></tr>
+<tr><td>Agent resistance</td><td>Medium</td><td>Medium</td><td>OCM, credit, "expert review" framing</td></tr>
+</table>
+<!-- ============ CHAPTER 7 ============ -->
+<h2 id="ch7" class="chapter">7. Technical terminology glossary</h2>
+<p>Terms are grouped so you can teach them in order. Where a term is ServiceNow-specific or Moveworks-specific, it is marked [SN] or [MW].</p>
+
+<h3 id="ch7-1">7.1 Products and offerings</h3>
+<dl class="gl">
+<dt>Moveworks [MW]</dt><dd>Agentic AI assistant and enterprise search platform acquired by ServiceNow; sold standalone or within ServiceNow deployments.</dd>
+<dt>ServiceNow EmployeeWorks [SN]</dt><dd>ServiceNow's flagship employee experience offering and SKU, combining Moveworks conversational AI and search with ServiceNow portal, workflows and governance.</dd>
+<dt>EmployeeWorks Web App [SN]</dt><dd>AI-native, conversation-first employee portal powered by Moveworks; intended successor to Employee Center.</dd>
+<dt>EmployeeWorks Web App Extended [SN]</dt><dd>Add-on with App Launcher, Campaigns and Content Publishing (Microsites and Kiosk on roadmap).</dd>
+<dt>Now Assist Virtual Agent (NAVA) Web App [SN]</dt><dd>Same web experience as the EmployeeWorks Web App but powered by Now Assist instead of Moveworks.</dd>
+<dt>ServiceNow Otto [SN]</dt><dd>Unified AI experience (Knowledge 2026) merging Now Assist, Moveworks and AI Experience: conversational AI, enterprise search, voice agents and AI Data Explorer.</dd>
+<dt>Now Assist [SN]</dt><dd>ServiceNow generative AI skills embedded in workflows (summaries, resolution notes, knowledge generation, Genius Results).</dd>
+<dt>Employee Center / Employee Center Pro (EC / EC Pro) [SN]</dt><dd>ServiceNow's employee portal; Pro adds communities, campaigns, content publishing, App Launcher, Manager Hub, alumni and more.</dd>
+<dt>Autonomous Workforce [SN]</dt><dd>ServiceNow's family of AI specialists that perform entire jobs end to end (e.g. L1 Service Desk AI Specialist).</dd>
+<dt>AI Specialist [SN]</dt><dd>A productized AI worker assigned work like a team member and resolving it end to end.</dd>
+<dt>My Moveworks / MyMoveworks [MW]</dt><dd>Moveworks web surface; its base URL is a prerequisite for the web app.</dd>
+<dt>Moveworks Setup [MW]</dt><dd>Admin console for connectors, identity, bot access, channels and plugins.</dd>
+<dt>Pro Plus / AI tiers [SN]</dt><dd>Earlier ServiceNow AI SKUs; since April 2026 AI is bundled by tier: Foundation (assisted), Advanced (agentic), Prime (autonomous).</dd>
+</dl>
+
+<h3 id="ch7-2">7.2 AI and reasoning</h3>
+<dl class="gl">
+<dt>Large Language Model (LLM)</dt><dd>A foundation model trained on large text corpora that generates and reasons over language.</dd>
+<dt>Agentic AI</dt><dd>AI that plans and takes actions toward a goal using tools, not just generating text.</dd>
+<dt>Agentic Reasoning Engine [MW]</dt><dd>Moveworks runtime where an LLM plans, selects tools, executes, reviews and adapts in a loop.</dd>
+<dt>Agentic Orchestrator [MW]</dt><dd>The upgraded version of the reasoning engine.</dd>
+<dt>Reasoning loop</dt><dd>Plan → act → observe → adjust cycle that drives multi-step tasks.</dd>
+<dt>Tool</dt><dd>A capability the engine can call: search, workflow, API, code, summarization.</dd>
+<dt>Grounding</dt><dd>Constraining answers to retrieved enterprise content to reduce hallucination.</dd>
+<dt>Hallucination</dt><dd>A fabricated answer not supported by sources.</dd>
+<dt>Retrieval-Augmented Generation (RAG)</dt><dd>Retrieving relevant documents and giving them to the LLM to generate a grounded answer; the pattern behind enterprise search answers.</dd>
+<dt>Citation</dt><dd>Source attribution in a response so users can verify.</dd>
+<dt>Guardrails</dt><dd>Safety controls: toxicity filter, prompt-injection protection, query risk assessment, disclaimers.</dd>
+<dt>Prompt injection</dt><dd>Text crafted to override AI instructions; must be tested in red teaming.</dd>
+<dt>Steerability tools [MW]</dt><dd>Admin controls that shape assistant behaviour (e.g. preferred answers, domains).</dd>
+<dt>Domain [MW]</dt><dd>A business area (IT, HR, Finance...) used to organize content, routing and behaviour.</dd>
+<dt>Entity catalog [MW]</dt><dd>Organization-specific entities and terms (app names, acronyms) the engine understands.</dd>
+<dt>Utterance</dt><dd>What the user types or says.</dd>
+<dt>Intent</dt><dd>What the user wants to achieve.</dd>
+<dt>NLU (Natural Language Understanding)</dt><dd>Classic intent-classification models used by Virtual Agent; Moveworks uses LLM reasoning instead of hand-built intents.</dd>
+<dt>Small / task-specific models</dt><dd>Lightweight models for language detection, toxicity and translation.</dd>
+<dt>Confidence threshold / decision score</dt><dd>Composite score (evidence strength, applicability, effectiveness, certainty) deciding whether AI acts or routes to a person.</dd>
+<dt>Autonomy levels</dt><dd>Assisted, Supervised, Autonomous.</dd>
+<dt>Semantic testing</dt><dd>Human evaluation of answer quality against ground truth.</dd>
+<dt>Labelled dataset / golden set</dt><dd>50 to 100 real requests with agreed ideal outcomes, used as a regression baseline.</dd>
+<dt>Red teaming</dt><dd>Adversarial testing with ambiguous, out-of-scope and malicious inputs.</dd>
+<dt>Assist [SN]</dt><dd>A unit of AI consumption counted against the subscription (including prompt tests).</dd>
+</dl>
+
+<h3 id="ch7-3">7.3 Building and extending</h3>
+<dl class="gl">
+<dt>Agent Studio / Creator Studio / Tool Studio [MW]</dt><dd>Moveworks builder for plugins and agents (names have evolved; current docs say Tool Studio).</dd>
+<dt>Plugin Workspace [MW]</dt><dd>Where developers design and test plugin logic.</dd>
+<dt>Agent Architect [MW]</dt><dd>Guidance tool giving best-practice suggestions while building.</dd>
+<dt>Plugin [MW]</dt><dd>The unit that automates a process: trigger → selection → slots → actions → response.</dd>
+<dt>Conversational plugin [MW]</dt><dd>Plugin started by a user message.</dd>
+<dt>Ambient agent [MW]</dt><dd>Plugin started by a webhook or schedule; runs without the user starting it.</dd>
+<dt>Trigger</dt><dd>What starts a plugin: utterance, webhook or schedule.</dd>
+<dt>Slot [MW]</dt><dd>An input a plugin needs (e.g. software name, date).</dd>
+<dt>Slot resolver [MW]</dt><dd>Converts natural-language values into system IDs.</dd>
+<dt>Action [MW]</dt><dd>Operation a plugin performs: HTTP, Compound, Script, LLM, Built-in.</dd>
+<dt>Compound action [MW]</dt><dd>Orchestration of several actions with logic.</dd>
+<dt>Data Bank [MW]</dt><dd>Store of slot values and action outputs within a plugin run.</dd>
+<dt>Connector</dt><dd>Authenticated link to an external system.</dd>
+<dt>Built-in connector [MW]</dt><dd>Pre-made connector (e.g. ServiceNow) configured in Moveworks Setup.</dd>
+<dt>AI Agent Marketplace [MW]</dt><dd>Library of pre-built, installable agents, plugins and connectors (100+ across 20+ systems).</dd>
+<dt>MCP (Model Context Protocol)</dt><dd>Open standard for connecting AI assistants to tools and data; Moveworks supports MCP plugins; ServiceNow governs MCP traffic through AI Gateway.</dd>
+<dt>A2A (Agent-to-Agent)</dt><dd>Emerging standard for agents from different vendors to collaborate.</dd>
+<dt>Conversations API [MW]</dt><dd>API to embed the Moveworks assistant in your own apps.</dd>
+<dt>Assistant Builder [MW]</dt><dd>No-code workspace (announced) for task-specific assistants.</dd>
+<dt>AI Skill [SN]</dt><dd>Single generative capability (e.g. case summarization), activated in AI Admin Hub.</dd>
+<dt>AI Agent [SN]</dt><dd>Custom agentic workflow chaining skills and tools in ServiceNow AI Agent Studio.</dd>
+<dt>AI Admin Hub [SN]</dt><dd>Console to manage Otto: Overview, AI Skills, AI Experiences, Performance, Settings.</dd>
+<dt>Otto Panel [SN]</dt><dd>Conversational side panel inside the platform for skills and custom commands.</dd>
+<dt>In-product desktop display [SN]</dt><dd>Skill actions shown in the record or workspace (e.g. a Summarize button).</dd>
+<dt>Integration Hub / spokes [SN]</dt><dd>ServiceNow's preferred outbound integration tool with pre-built spokes.</dd>
+<dt>Flow Designer [SN]</dt><dd>ServiceNow low-code workflow builder.</dd>
+<dt>Update set [SN]</dt><dd>Package of configuration changes moved between instances; Moveworks ships <code>moveworks.base</code> and <code>moveworks.acl</code>.</dd>
+<dt>MID Server [SN]</dt><dd>ServiceNow agent inside the customer network for on-prem integration.</dd>
+</dl>
+
+<h3 id="ch7-4">7.4 Identity, access and governance</h3>
+<dl class="gl">
+<dt>Identity provider (IdP)</dt><dd>Okta, Microsoft Entra ID, Google Workspace, Ping or AD that authenticates users.</dd>
+<dt>SSO (Single Sign-On)</dt><dd>One login across apps; required for the web app.</dd>
+<dt>User import / Identity Configuration [MW]</dt><dd>Wizard that builds the Moveworks directory from sources.</dd>
+<dt>Joining key [MW]</dt><dd>Field (default email) used to merge user records across sources.</dd>
+<dt>Bot Account [MW]</dt><dd>The identity Moveworks uses in the ITSM system.</dd>
+<dt>Bot Access Rule [MW]</dt><dd>DSL rule deciding which users can use the assistant (used for phased rollout).</dd>
+<dt>DSL [MW]</dt><dd>Moveworks rule expression language for conditions.</dd>
+<dt>Integration account [SN]</dt><dd>ServiceNow user the Moveworks connector authenticates as.</dd>
+<dt>User criteria [SN]</dt><dd>ServiceNow rules controlling who can see knowledge and catalog items.</dd>
+<dt>ACL (Access Control List)</dt><dd>Permission rules on records and content.</dd>
+<dt>Permission ingestion [MW]</dt><dd>Indexing a source's ACLs so search results respect them.</dd>
+<dt>Least privilege</dt><dd>Grant only the access needed.</dd>
+<dt>AI Control Tower [SN]</dt><dd>Governance layer for logging, policy and explainability of AI.</dd>
+<dt>AI Gateway [SN]</dt><dd>Real-time controls for MCP transactions with external AI.</dd>
+<dt>AI Guardian [SN]</dt><dd>Settings for AI safety filters in AI Admin Hub.</dd>
+<dt>Sensitivity detection [SN]</dt><dd>HR skill that flags sensitive content in cases.</dd>
+<dt>PII masking</dt><dd>Hiding personal data in logs and model calls.</dd>
+<dt>Data residency</dt><dd>Keeping data in a chosen geographic region.</dd>
+<dt>SOC 2 Type 2 / ISO 27001 / ISO 42001 / CSA STAR / FedRAMP</dt><dd>Security, privacy and AI-management attestations held by Moveworks per its security page.</dd>
+<dt>Write-back behaviour</dt><dd>Whether AI may overwrite fields or only fill empty ones (default fill-empty-only).</dd>
+</dl>
+
+<h3 id="ch7-5">7.5 Experience and channels</h3>
+<dl class="gl">
+<dt>Channel / surface</dt><dd>Where users talk to the assistant: Teams, Slack, Copilot, Webex, Google Chat, Zoom, web, embedded, voice.</dd>
+<dt>Embedded AI Assistant [MW]</dt><dd>Web chat widget placed on an intranet or portal.</dd>
+<dt>Channel Resolver [MW]</dt><dd>Slack feature that detects requests in support channels and DMs the poster with help; 🎫 reaction files a ticket.</dd>
+<dt>Smart handoff [MW]</dt><dd>Offer to file a ticket or chat with a live agent when the assistant cannot help.</dd>
+<dt>Live-agent handoff</dt><dd>Transfer of the conversation to a human agent with context.</dd>
+<dt>Brief Me [MW]</dt><dd>Upload documents to ask questions, summarize and compare.</dd>
+<dt>Quick GPT [MW]</dt><dd>General-purpose AI help that does not use internal data.</dd>
+<dt>Employee Comms [MW]</dt><dd>Targeted messages to employee groups through the assistant.</dd>
+<dt>Knowledge Studio [MW]</dt><dd>Turns support data into help articles.</dd>
+<dt>Assistant Insights / Employee Experience Insights [MW]</dt><dd>Analytics on usage, feedback, gaps and value.</dd>
+<dt>Inbox [SN]</dt><dd>Web app widget for approvals and tasks; inherits EC task configuration.</dd>
+<dt>Active Items / My Requests [SN]</dt><dd>Employee's open requests and cases.</dd>
+<dt>Personalized canvas [SN]</dt><dd>Home page of the web app tailored to the user.</dd>
+<dt>Suggested prompts [SN]</dt><dd>Example questions on the web app search bar.</dd>
+<dt>Genius Results [SN]</dt><dd>AI Search answers: Q&amp;A, Actions, External Content Q&amp;A (SharePoint).</dd>
+<dt>AI Data Explorer [SN]</dt><dd>Plain-language analytics on approved datasets (Otto).</dd>
+<dt>AI voice agents [SN]</dt><dd>Otto capability handling calls in multiple languages without menu trees.</dd>
+</dl>
+
+<h3 id="ch7-6">7.6 HRSD terms you will use alongside Moveworks</h3>
+<dl class="gl">
+<dt>HR Service</dt><dd>Catalogued HR offering that creates an HR case (<code>sn_hr_core_service</code>).</dd>
+<dt>HR case</dt><dd>Record of an HR request (<code>sn_hr_core_case</code>), with COE-specific child tables.</dd>
+<dt>COE (Centre of Excellence)</dt><dd>HR domain grouping cases (benefits, payroll, ER, talent...).</dd>
+<dt>Subject person</dt><dd>The employee an HR case is about (may differ from the requester).</dd>
+<dt>Lifecycle Events / EOT</dt><dd>Orchestrated journeys such as onboarding, transfers, offboarding (Enterprise Onboarding and Transitions).</dd>
+<dt>Journey Designer</dt><dd>Tool for designing employee journeys across departments.</dd>
+<dt>Employee Document Management</dt><dd>Secure storage of employee documents with retention.</dd>
+<dt>Document Templates</dt><dd>Generate letters (e.g. employment verification) from case data.</dd>
+<dt>Employee Relations (ER)</dt><dd>Confidential investigations and grievances; keep out of AI autonomy.</dd>
+<dt>Agent Workspace for HR Case Management</dt><dd>HR agent UI where Now Assist skills appear.</dd>
+<dt>Advanced Work Assignment (AWA)</dt><dd>Routing of work items and chats to agents.</dd>
+</dl>
+
+<!-- ============ CHAPTER 8 ============ -->
+<h2 id="ch8" class="chapter">8. Integration capabilities</h2>
+<p>Integration is where Moveworks is strongest commercially: Moveworks cited "more than 100 technology integrations" at acquisition, and its search connectors span 45+ content systems. This chapter covers channels (where employees talk to it), systems of action (where work gets done), content (where answers come from), and the integration methods.</p>
+
+<h3 id="ch8-1">8.1 Channels</h3>
+<table>
+<tr><th>Channel</th><th>Support</th><th>Notes</th></tr>
+<tr><td><b>Microsoft Teams</b></td><td>Yes (core channel)</td><td>Moveworks app installed in the M365 tenant; 1:1 chat; cards for approvals; notifications. EmployeeWorks lists Teams as a primary surface.</td></tr>
+<tr><td><b>Microsoft 365 Copilot</b></td><td>Yes (since Jan 2025)</td><td>Moveworks is available as an agent inside M365 Copilot: Copilot identifies tasks from emails, chats or calendar events and hands them to the Moveworks agent to complete. Features: sample prompts, streaming responses, citations, threaded conversation history. Purchasable on Azure Marketplace using MACC.</td></tr>
+<tr><td><b>Slack</b></td><td>Yes (core channel)</td><td>DM experience plus <b>Channel Resolver</b> for support channels (Slack only). Slack Marketplace app.</td></tr>
+<tr><td>Webex, Google Chat, Zoom</td><td>Listed in scoping guide</td><td>Confirm feature parity per channel during scoping.</td></tr>
+<tr><td>EmployeeWorks Web App</td><td>Yes</td><td>Browser and mobile browser; dedicated mobile app on roadmap.</td></tr>
+<tr><td>My Moveworks / Embedded assistant</td><td>Yes</td><td>Web chat and embeddable widget for intranets (e.g. SharePoint, Unily).</td></tr>
+<tr><td>Conversations API</td><td>Yes</td><td>Embed the assistant in custom apps.</td></tr>
+<tr><td>Voice</td><td>Otto AI voice agents</td><td>Hold until chat meets thresholds (Otto guide).</td></tr>
+<tr><td>Email</td><td>Via HR / L1 AI Specialists</td><td>Specialists respond to email-created cases; strongest value where unstructured email volume is high.</td></tr>
+</table>
+
+<h3 id="ch8-2">8.2 Microsoft Copilot: compete or complement?</h3>
+<p>Clients with Microsoft 365 E3/E5 and Copilot licences always ask, "Why do we need Moveworks if we have Copilot?" The honest answer:</p>
+<div class="grid2">
+<div class="card"><h4>Microsoft 365 Copilot is strong at</h4><ul><li>Personal productivity in Office apps: drafting, summarizing meetings and email, Excel analysis</li><li>Search across Microsoft Graph content (SharePoint, OneDrive, Teams, Outlook)</li><li>Building agents with Copilot Studio</li></ul></div>
+<div class="card"><h4>Moveworks / EmployeeWorks adds</h4><ul><li>Pre-built, governed actions in IT, HR and other systems of record (ServiceNow, Workday, Okta...)</li><li>Search across non-Microsoft sources (Confluence, Google Drive, Box, Zendesk, Workday...) with permission ingestion</li><li>Ticketing, forms, approvals and live-agent handoff with ServiceNow</li><li>Service-desk analytics and AI Control Tower governance</li></ul></div>
+</div>
+<p><b>Recommended positioning</b>: "Copilot is where employees work; Moveworks is how work gets done behind it." Because Moveworks runs as an agent inside Copilot and Teams, the client does not have to choose a single front door. Design point: decide which surface is primary for service requests and make sure answers are consistent (reconcile sources so Copilot's Graph answers and Moveworks answers don't conflict).</p>
+
+<h3 id="ch8-3">8.3 ServiceNow integration</h3>
+<table>
+<tr><th>ServiceNow capability</th><th>What Moveworks does with it</th></tr>
+<tr><td>Incident (ITSM)</td><td>File, update, check status, resolve; add comments; L1 deflection</td></tr>
+<tr><td>HR case (HRSD)</td><td>Create HR cases via HR services; status; handoff for sensitive topics</td></tr>
+<tr><td>Service Catalog / Record producers</td><td>Find and fill forms in chat; respects user criteria</td></tr>
+<tr><td>Knowledge Management</td><td>Ingest articles with user criteria (Max Capacity connector)</td></tr>
+<tr><td>Approvals</td><td>Approve / reject in chat; Inbox in web app</td></tr>
+<tr><td>Users, groups, org data</td><td>Identity source; manager resolution</td></tr>
+<tr><td>Agent Chat / AWA</td><td>Live-agent handoff target</td></tr>
+<tr><td>Employee Center / EmployeeWorks Web App</td><td>Embedded assistant; Inbox inherits EC tasks</td></tr>
+<tr><td>AI Control Tower</td><td>Governance, logging of AI interactions</td></tr>
+<tr><td>Other ITSMs</td><td>Moveworks also supports Jira, Freshservice, Zendesk, BMC, Ivanti, Cherwell and others (standalone deployments)</td></tr>
+</table>
+
+<h3 id="ch8-4">8.4 HCM, identity and business systems</h3>
+<table>
+<tr><th>Category</th><th>Systems</th><th>Typical use cases</th></tr>
+<tr><td>HCM</td><td>Workday, SAP SuccessFactors, UKG, Oracle HCM (confirm connector/plugin per system)</td><td>PTO balance and requests, pay dates, profile data, org lookup, learning</td></tr>
+<tr><td>Identity</td><td>Okta, Microsoft Entra ID, Google Workspace, Ping, Active Directory</td><td>Authentication, unlock, password and MFA reset, group membership</td></tr>
+<tr><td>Productivity</td><td>Outlook, Google Calendar, Exchange DLs, Google Groups</td><td>Meeting booking, availability, DL management</td></tr>
+<tr><td>CRM</td><td>Salesforce</td><td>Account and opportunity lookups, access requests</td></tr>
+<tr><td>Finance</td><td>SAP Concur, ERP</td><td>Expense status and approvals (note: Approvals Hub Concur/Workday integrations are EC Pro only)</td></tr>
+<tr><td>Dev tools</td><td>Jira, GitHub</td><td>Ticket filing, repo access</td></tr>
+<tr><td>Device management</td><td>Intune, Jamf (via plugins/APIs)</td><td>Software install, device info</td></tr>
+<tr><td>Custom / internal</td><td>Any REST API, MCP servers</td><td>Agent Studio HTTP actions; MCP plugins</td></tr>
+</table>
+
+<h3 id="ch8-5">8.5 Content sources for enterprise search</h3>
+<p>See 3.5 for the full Max Capacity and Classic connector lists. The most common enterprise mix is ServiceNow Knowledge + SharePoint Online + Confluence + Google Drive, with personal Outlook and OneDrive search scoped to the individual by user authentication.</p>
+
+<h3 id="ch8-6">8.6 Integration methods</h3>
+<table>
+<tr><th>Method</th><th>Platform</th><th>When to use</th></tr>
+<tr><td>Built-in connector</td><td>Moveworks</td><td>Supported systems (ServiceNow, IdPs, content sources)</td></tr>
+<tr><td>AI Agent Marketplace plugin</td><td>Moveworks</td><td>Pre-built use case exists (Workday PTO, Salesforce lookups...)</td></tr>
+<tr><td>HTTP action via Agent/Tool Studio</td><td>Moveworks</td><td>Custom REST API</td></tr>
+<tr><td>MCP plugin</td><td>Moveworks</td><td>Tools exposed via Model Context Protocol (govern via AI Gateway)</td></tr>
+<tr><td>Ambient agent with webhook</td><td>Moveworks</td><td>Event-driven notifications from source systems</td></tr>
+<tr><td>Integration Hub spoke / Flow Designer</td><td>ServiceNow</td><td>Fulfilment after a request is created (e.g. provision in AD via spoke)</td></tr>
+<tr><td>REST / SOAP / Import Sets / LDAP / JDBC</td><td>ServiceNow</td><td>Data and process integrations to the platform</td></tr>
+<tr><td>On-prem agent / MID Server</td><td>Both</td><td>Systems behind the firewall; require extra connectivity setup</td></tr>
+</table>
+<div class="callout"><b class="t">Architecture principle: where should the action live?</b>If a workflow is also needed from the portal, agent workspace or other channels, build it once in ServiceNow (Flow Designer / Integration Hub) and let Moveworks call it through the catalog or ticketing. Use Moveworks plugins for lightweight, conversational look-ups and actions that do not need a ServiceNow record. This avoids two versions of the same logic.</div>
+
+<h3 id="ch8-7">8.7 Integration discovery questions</h3>
+<ul>
+<li>Which chat channels should the assistant be in, and is one primary?</li>
+<li>Which knowledge sources, and should access be mirrored from source or managed by category in Moveworks?</li>
+<li>Should personal email and files be searchable, scoped to the individual?</li>
+<li>Is ServiceNow the ticketing system? Version? Any other ITSM?</li>
+<li>Which catalog domains exist, and how is form access restricted?</li>
+<li>Which teams need their own live-agent handoff path?</li>
+<li>Which identity provider?</li>
+<li>Which native self-service actions are wanted?</li>
+<li>Are any systems on-premise or behind a firewall?</li>
+<li>Does data need to flow to another reporting tool (Snowflake, Tableau, BI)?</li>
+</ul>
+<!-- ============ CHAPTER 9 ============ -->
+<h2 id="ch9" class="chapter">9. Pain points and community feedback</h2>
+<p>This chapter consolidates what customers, reviewers, analysts and ServiceNow's own implementation teams say goes wrong, during and after implementation. Sources include G2 (4.3/5, 183 reviews), Gartner Peer Insights (4.4/5, about 120 ratings), AWS Marketplace aggregated reviews, TrustRadius, Forrester, CIO.com analyst commentary, the ServiceNow Community, and two competitor blogs (flagged as biased). Public forum discussion of EmployeeWorks specifically is still thin because the product only became GA in February 2026; for example, the most-viewed ServiceNow Community post on "Otto and Moveworks" (about 15,000 views) has no replies yet.</p>
+
+<h3 id="ch9-1">9.1 What customers like</h3>
+<div class="grid2">
+<div class="card"><h4>Most-cited positives</h4><ul>
+<li>"A single AI front door" for IT, HR and workplace requests (AWS/G2 reviewers).</li>
+<li>Routine requests (password resets, access) handled conversationally, 24/7.</li>
+<li>Reuses existing ServiceNow workflows and catalog.</li>
+<li>Knowledgeable, responsive customer-success teams (G2 summary).</li>
+<li>Easy to add new content (TrustRadius).</li>
+<li>Measurable call reduction: 22% fewer support calls, growth absorbed without new support staff (TrustRadius).</li>
+<li>Implementation "went as planned" and met sales promises (TrustRadius).</li>
+</ul></div>
+<div class="card"><h4>Analyst positives</h4><ul>
+<li>Forrester: serious bid to be the platform for AI agents; combines agent intelligence with business process integration.</li>
+<li>Low-code agent building; 100+ marketplace agents across 20+ systems.</li>
+<li>Strong partnerships (Microsoft, ServiceNow, Palo Alto Networks, Stack Overflow).</li>
+<li>CIO.com (Carmi Levy): offerings reflect a keen understanding of where AI can benefit business.</li>
+</ul></div>
+</div>
+
+<h3 id="ch9-2">9.2 Pain points during implementation</h3>
+<table>
+<tr><th>#</th><th>Pain point</th><th>Evidence</th><th>Mitigation</th></tr>
+<tr><td>1</td><td><b>Integration and setup complexity</b>, especially legacy and non-ServiceNow systems</td><td>G2 summary: integrations and customization hard to configure and troubleshoot; Forrester: coordinating security, compliance and legacy workflows is hard</td><td>Prioritize systems with built-in connectors; defer bespoke legacy integrations to later waves; name an integration SME for each external system (customer responsibility)</td></tr>
+<tr><td>2</td><td><b>Security review and broad integration account</b></td><td>Documented integration account roles are admin-like; scoping guide asks about security review timing</td><td>Start security review in week 1; provide trust pack; agree least-privilege roles and service-account reviews</td></tr>
+<tr><td>3</td><td><b>Knowledge not ready</b></td><td>Otto guide failure mode #1; Gartner reviewer: "constantly gave employees the wrong information"</td><td>Knowledge gate before build; audit; audience separation; move content from attachments to article body</td></tr>
+<tr><td>4</td><td><b>Catalog items not conversational</b></td><td>Otto lessons learned: mandatory fields stall requests; client scripts may be incompatible</td><td>Catalog review; simplify variables; deep-link fallback</td></tr>
+<tr><td>5</td><td><b>Customization needs specialist skills / PS</b></td><td>Workativ and Unthread (competitors): customization often needs professional services; Forrester: train developers on Plugin Workspace</td><td>Use marketplace plugins first; budget for Agent Studio training; build reusable logic in ServiceNow flows</td></tr>
+<tr><td>6</td><td><b>Customized ServiceNow fields break AI skills</b></td><td>Otto guide: renamed OOTB fields break summarization; AWS reviewer: AI skills tied to OOTB tables, hard to extend to custom tables</td><td>Pre-implementation assessment; revert labels; copy skills to customize; avoid custom tables for AI-critical data</td></tr>
+<tr><td>7</td><td><b>Portal customization doesn't carry over</b></td><td>Scoping guide: heavily modified widgets and My Task page need rework; task page not fully layout-configurable</td><td>Classify as Customization path; add contingency; keep EC Pro for features with no equivalent</td></tr>
+<tr><td>8</td><td><b>Language coverage gaps</b></td><td>Scoping guide: Dynamic Translations doesn't cover every string; Moveworks strings need a case raised early</td><td>Raise translation cases at design; native-speaker UAT</td></tr>
+<tr><td>9</td><td><b>Testing is manual and slow</b></td><td>Forrester: testing for agentic flows mostly manual; Otto guide asks for SME rubric scoring</td><td>Build labelled dataset early; use analysis tools to cluster closed cases; schedule SME time</td></tr>
+<tr><td>10</td><td><b>Time to value</b></td><td>G2: ~3 months to implement, ~13 months to ROI; competitors claim "months"</td><td>Pilot quick wins in 8 to 12 weeks; measure from Day 1; expand by category</td></tr>
+<tr><td>11</td><td><b>Domain separation / multi-tenant</b></td><td>AWS-aggregated reviewer: no domain separation, a problem for multi-tenant setups</td><td>Confirm early for MSPs or multi-company clients; design per-company bot access and content scoping</td></tr>
+<tr><td>12</td><td><b>Product naming and roadmap churn</b></td><td>Creator Studio → Agent Studio → Tool Studio; Now Assist → Otto; new AI tiers in April 2026; Unthread: post-acquisition uncertainty</td><td>Anchor scope to shipped capabilities; avoid roadmap items (Manager Hub, Microsites, mobile app) in phase 1 commitments</td></tr>
+</table>
+
+<h3 id="ch9-3">9.3 Pain points after go-live</h3>
+<table>
+<tr><th>#</th><th>Pain point</th><th>Evidence</th><th>Mitigation</th></tr>
+<tr><td>1</td><td><b>Wrong or generic answers on complex requests</b></td><td>AWS/G2 reviewers: responses generic or inconsistent; users still contact humans</td><td>Keep complex categories in assisted mode; improve knowledge; tighten scope</td></tr>
+<tr><td>2</td><td><b>Rough handoff to humans</b>; bot repeats questions</td><td>AWS reviewers; G2 summary asks for clearer escalation</td><td>Test handoff in every category as a hard gate; pass conversation summary; set interaction limit</td></tr>
+<tr><td>3</td><td><b>Stale data</b></td><td>Gartner reviewer: refresh every 8 hours; Forrester (CIO.com): stale data causes "data-quality-based hallucinations"</td><td>Tune sync schedules; use live API for time-sensitive data; communicate freshness</td></tr>
+<tr><td>4</td><td><b>Low trust leads to abandonment</b></td><td>Gartner reviewer: staff stopped using it and went back to Slack DMs</td><td>Start with high-accuracy categories; visible feedback loop; fix top wrong answers weekly</td></tr>
+<tr><td>5</td><td><b>Search relevance and navigation</b></td><td>G2: "Improve search relevance" is the top request; cluttered navigation; too many form fields</td><td>Synonyms/entity catalog; curate suggested prompts; simplify forms</td></tr>
+<tr><td>6</td><td><b>Status visibility when workflows stall</b></td><td>G2 summary</td><td>Proactive status notifications; monitor requests open with AI beyond 2 hours</td></tr>
+<tr><td>7</td><td><b>Support responsiveness varies</b></td><td>G2: "slower follow-up" on complex issues; Gartner reviewer: slow, offshore support</td><td>Define escalation contacts in the contract; use partner as first line</td></tr>
+<tr><td>8</td><td><b>Permission questions</b></td><td>Otto guide: "Users will ask why Otto cannot do something for them"</td><td>Design consistent explanation messages; test permissions per role</td></tr>
+<tr><td>9</td><td><b>Reopen rates rise initially</b></td><td>Otto guide lessons learned</td><td>Start simple, limit volume, expand as confidence grows</td></tr>
+<tr><td>10</td><td><b>Performance lag at peak</b></td><td>AWS-aggregated reviewer</td><td>Load test; instance sizing review</td></tr>
+<tr><td>11</td><td><b>Cost</b></td><td>G2 perceived cost "$$$$$"; Workativ (competitor) estimates $100 to $200 per employee per year</td><td>Business case beyond deflection; retire overlapping tools; negotiate as part of platform deal</td></tr>
+<tr><td>12</td><td><b>Lock-in and fit for non-ServiceNow stacks</b></td><td>Competitor blogs; Unthread: overlay chat layer, proprietary models</td><td>Moveworks remains standalone and supports other ITSMs; be explicit about strategic platform choice</td></tr>
+</table>
+
+<h3 id="ch9-4">9.4 ServiceNow's own lessons learned</h3>
+<p>From the Otto for HRSD Implementation Guide <span class="tag doc">Folder doc</span>, the failure modes that most often stall or roll back deployments, each a go-live blocker if unresolved at kickoff:</p>
+<ol>
+<li><b>Knowledge not ready</b>: test queries return nothing or internal-only content.</li>
+<li><b>Identity and permissions mismatch</b>: fails for some users or acts with too much access.</li>
+<li><b>Workflow or integration incomplete</b>: understands but cannot finish; "requests with no state change are the early warning."</li>
+<li><b>Channel misconfiguration</b>: not visible or inconsistent across channels.</li>
+<li><b>Governance not in place</b>: no logging, policies or approvals.</li>
+<li><b>High reopen rates</b>: incorrect completions.</li>
+<li><b>Escalation path broken</b>: requests stuck beyond the agreed window.</li>
+<li><b>Conflicting answers across surfaces</b>: search, chat and voice disagree.</li>
+</ol>
+<p>And from the HRSD AI Specialist guide: historic closed cases as a search source have shown little value in early adopter engagements ("taking KBs as the source of truth yields the best results"); exclude automated system emails when sizing volume; avoid channels where the requester is already talking to a human.</p>
+
+<h3 id="ch9-5">9.5 Analyst cautions</h3>
+<ul>
+<li><b>Forrester</b>: success depends on cultural adoption and trust in AI autonomy; autonomous agents that change records need rigorous governance; watch MCP and A2A standards; heavy reliance on partners could limit if priorities shift.</li>
+<li><b>IDC (Stephen Elliot)</b>: weigh workflows, AI, data, governance and security together; some CIOs are pausing AI use cases over security and governance risk.</li>
+<li><b>Forrester (Charles Betz)</b>: data governance and currency issues are "not trivial"; document decision traces.</li>
+<li><b>Constellation Research</b>: Moveworks integration is "critical" to ServiceNow's agentic strategy; ServiceNow describes Moveworks as a spoke and the platform as the hub, with both lines continuing.</li>
+</ul>
+
+<h3 id="ch9-6">9.6 Turning feedback into a client message</h3>
+<div class="callout info"><b class="t">Suggested talk track</b>"Customers who succeed with Moveworks treat it as a service-transformation program, not a chatbot install. The technology is mature: it's live with hundreds of large enterprises and in Teams, Slack and Copilot. Where deployments struggle, it's almost always knowledge quality, permissions, or a handoff path nobody tested. Our plan puts a knowledge gate before build, tests every category with your SMEs against agreed thresholds, and only expands what has proven itself."</div>
+
+<!-- ============ CHAPTER 10 ============ -->
+<h2 id="ch10" class="chapter">10. Toolkit for clients, stakeholders and RFPs</h2>
+
+<h3 id="ch10-1">10.1 Elevator pitches</h3>
+<table>
+<tr><th>Audience</th><th>30-second pitch</th></tr>
+<tr><td>Executive</td><td>"EmployeeWorks gives every employee one AI front door in Teams, Slack or the browser. They ask in plain language and it gets the work done across IT, HR and the rest of the business, governed on the ServiceNow platform you already trust."</td></tr>
+<tr><td>CHRO</td><td>"Your HR team answers the same questions thousands of times. EmployeeWorks answers them instantly from your own policies, personalized by country and role, completes simple HR requests, and hands sensitive cases to your people with full context."</td></tr>
+<tr><td>CIO</td><td>"Moveworks is now part of ServiceNow. You get a proven enterprise assistant with 100+ integrations, permission-aware search across 45+ content systems, and AI Control Tower governance, instead of stitching point bots together."</td></tr>
+<tr><td>CISO</td><td>"It respects source permissions, masks PII, keeps data in your region, doesn't train global models on your data, and every AI action is logged in AI Control Tower. It holds SOC 2 Type 2, ISO 27001 and ISO 42001."</td></tr>
+<tr><td>Service desk lead</td><td>"It takes the password resets, access requests and 'where is the policy' questions off your queue, and when it hands over, your agent gets a summary instead of a cold start."</td></tr>
+</table>
+
+<h3 id="ch10-2">10.2 Discovery questions (consolidated)</h3>
+<p>The full scoping questionnaire is in Appendix A. The ten that matter most in a first meeting:</p>
+<ol>
+<li>What portal and assistant do employees use today (EC, EC Pro, Moveworks, NAVA, custom)?</li>
+<li>What are you trying to achieve: a new portal, AI in HRSD, or a cross-department assistant?</li>
+<li>Which departments and how many employees at launch? Which countries and languages?</li>
+<li>Which chat platform is primary: Teams, Slack, other? Is Microsoft 365 Copilot deployed?</li>
+<li>Is HRSD / ITSM live? Which release?</li>
+<li>Where does knowledge live, and how good is it?</li>
+<li>Which identity provider and HCM?</li>
+<li>What are the top 20 request types by volume and bounce?</li>
+<li>What is driving the timeline? Single cutover or phased?</li>
+<li>Has security reviewed AI assistant access before? How long does it take?</li>
+</ol>
+
+<h3 id="ch10-3">10.3 Objection handling</h3>
+<div class="qa">
+<p><b>"We already have Microsoft Copilot."</b><br>Great: Moveworks runs inside Copilot and Teams. Copilot is excellent for personal productivity on Microsoft content; Moveworks adds governed actions in ServiceNow, Workday and identity systems, search across non-Microsoft sources, and service desk ticketing and analytics. See 8.2.</p>
+<p><b>"We already have Virtual Agent / Now Assist."</b><br>The NAVA Web App remains a valid path. Moveworks adds enterprise search across non-ServiceNow content, a large library of pre-built actions, and a mature presence in Teams and Slack. A partner can move you from Now Assist to Moveworks when the time is right.</p>
+<p><b>"AI will give wrong answers about HR policy."</b><br>Answers are grounded in your content with citations; sensitive categories route to people; we only switch categories to autonomous when they meet the accuracy threshold you agree (often 75 to 85% helpful) on a labelled test set.</p>
+<p><b>"It will replace my HR team."</b><br>It takes repetitive work so your team handles complex, human work. Handoffs are framed as "ready for expert review", and people get credit for reviewing AI work.</p>
+<p><b>"It's too expensive."</b><br>Build the case on full scope (IT, HR and beyond), employee time returned, and tools retired; measure from a Day 1 baseline. Since April 2026, ServiceNow bundles AI into product tiers rather than a separate SKU, so review what you already own.</p>
+<p><b>"What happens to Moveworks after the acquisition?"</b><br>ServiceNow states Moveworks remains available standalone and as part of ServiceNow deployments; it is the conversational engine behind EmployeeWorks and part of Otto.</p>
+<p><b>"We can't lose Communities / Alumni / Kiosk."</b><br>Keep Employee Center Pro for those; running both is a documented valid end state.</p>
+<p><b>"Our data is on-prem."</b><br>On-premise systems are supported with additional connectivity setup; list them in scoping.</p>
+</div>
+
+<h3 id="ch10-4">10.4 Competitive landscape</h3>
+<table>
+<tr><th>Alternative</th><th>Positioning</th><th>When it wins</th><th>Moveworks / EmployeeWorks counter</th></tr>
+<tr><td>Microsoft 365 Copilot + Copilot Studio</td><td>Productivity AI in Microsoft apps; build-your-own agents</td><td>Microsoft-only estate; personal productivity focus</td><td>Pre-built service actions; non-Microsoft search; ServiceNow workflows; runs inside Copilot anyway</td></tr>
+<tr><td>ServiceNow Now Assist Virtual Agent</td><td>Native ServiceNow assistant</td><td>ServiceNow-centric, simpler needs, already licensed</td><td>Same web app; Moveworks adds breadth and chat-platform maturity</td></tr>
+<tr><td>Glean</td><td>Enterprise search and work AI</td><td>Search-first buyers</td><td>Action and ticketing depth; ServiceNow integration</td></tr>
+<tr><td>Aisera, Espressive, Leena AI, Workativ</td><td>AI service desk / HR assistants</td><td>Lower cost, faster start, mid-market</td><td>Enterprise scale, governance, platform convergence</td></tr>
+<tr><td>Slack-native helpdesks (e.g. Unthread)</td><td>Slack-first support</td><td>Slack-centric smaller orgs</td><td>Multi-channel; deeper integrations</td></tr>
+<tr><td>Workday Assistant / HCM-native AI</td><td>AI in the HCM</td><td>HR-only scope inside Workday</td><td>Cross-department front door; uses Workday via plugins</td></tr>
+</table>
+
+<h3 id="ch10-5">10.5 RFP response library</h3>
+<p>Adapt each response to the client; confirm current facts with the vendor.</p>
+<table>
+<tr><th style="width:30%">RFP requirement</th><th>Response language</th></tr>
+<tr><td>Describe the solution architecture.</td><td>A SaaS AI assistant (Moveworks) with an agentic reasoning engine, permission-aware enterprise search and a plugin framework, integrated with ServiceNow HRSD/ITSM as the system of action and the EmployeeWorks Web App as the AI-native portal, governed by AI Control Tower. Hosted on AWS in regional environments.</td></tr>
+<tr><td>Which channels are supported?</td><td>Microsoft Teams, Microsoft 365 Copilot, Slack, Webex, Google Chat, Zoom, web (EmployeeWorks Web App, My Moveworks), embedded web widget, mobile browser, and API. Voice through Otto AI voice agents.</td></tr>
+<tr><td>Languages?</td><td>The Moveworks assistant supports 100+ languages. ServiceNow supports 24 languages out of the box, with Dynamic Translations for others.</td></tr>
+<tr><td>How does the solution respect data permissions?</td><td>Indexed connectors ingest source ACLs; ServiceNow user criteria evaluated via the <code>moveworks.acl</code> update set; personal sources use user authentication; content can also be scoped by category, space, site or field.</td></tr>
+<tr><td>Security certifications?</td><td>SOC 2 Type 2; ISO/IEC 27001, 27017, 27018, 27701, 42001; CSA STAR Level 2; FedRAMP; GDPR/CCPA. ServiceNow platform certifications apply to the ServiceNow components.</td></tr>
+<tr><td>Is customer data used to train models?</td><td>No customer data is used to train global generative models.</td></tr>
+<tr><td>Data residency?</td><td>Regional hosting: US, EU, US GovCloud, Canada, Australia, UK, Japan; data stays in region.</td></tr>
+<tr><td>How are hallucinations controlled?</td><td>Grounding in enterprise content, citations, fact verification, guardrails, confidence thresholds, human-in-the-loop autonomy levels, labelled-dataset regression testing, and AI Control Tower monitoring.</td></tr>
+<tr><td>Human escalation?</td><td>Live-agent handoff per business area with conversation summary; smart handoff to ticket; interaction limits; criticality rules route sensitive topics directly to people.</td></tr>
+<tr><td>Integration with HCM?</td><td>Workday and other HCMs via connectors and marketplace plugins (e.g. PTO balance, time-off requests), and via ServiceNow HRSD integrations.</td></tr>
+<tr><td>Extensibility?</td><td>Agent/Tool Studio low-code plugins with HTTP, compound, script, LLM and built-in actions; MCP plugins; Conversations API; ServiceNow AI Agent Studio and Flow Designer.</td></tr>
+<tr><td>Analytics?</td><td>Assistant Insights, Employee Experience Insights, ServiceNow AI Analytics (usage, self-service, skill performance, Value Insights), Performance Analytics.</td></tr>
+<tr><td>Implementation methodology and timeline?</td><td>Four phases (Discover, Configure, Test and Iterate, Deploy and Operate), category-based rollout with SME-validated thresholds; pilot typically in 8 to 12 weeks on an existing ServiceNow instance, longer with portal migration or net-new HRSD.</td></tr>
+<tr><td>Accessibility?</td><td>Inherits Teams/Slack accessibility; web app conformance to be confirmed against WCAG 2.1 AA with vendor VPAT.</td></tr>
+<tr><td>Admin effort post go-live?</td><td>Minimum two trained administrators; knowledge managers; weekly review of insights and AI Control Tower exceptions.</td></tr>
+</table>
+
+<h3 id="ch10-6">10.6 Commercial and licensing notes</h3>
+<ul>
+<li>EmployeeWorks is the SKU; the Moveworks engine is the default; Extended is an add-on.</li>
+<li>Since 9 April 2026, ServiceNow AI is bundled into product tiers (Foundation, Advanced, Prime) rather than sold as a separate SKU; Otto guide: "AI is no longer sold as a separate SKU, and capabilities are grouped by tier."</li>
+<li>Moveworks remains purchasable standalone; via Azure Marketplace, Microsoft customers can apply MACC commitments.</li>
+<li>Prompt testing counts as assists; monitor consumption.</li>
+<li>Public pricing is not published; third-party estimates are unreliable. Always get a formal quote.</li>
+</ul>
+
+<h3 id="ch10-7">10.7 Decision guide: which path?</h3>
+<table>
+<tr><th>If the client...</th><th>Recommend</th></tr>
+<tr><td>Has no ServiceNow portal and wants an assistant across departments</td><td>Moveworks assistant first (Teams/Slack), then EmployeeWorks Web App</td></tr>
+<tr><td>Runs EC Pro heavily (communities, alumni, kiosk)</td><td>EmployeeWorks alongside EC Pro; migrate populations gradually</td></tr>
+<tr><td>Runs basic EC</td><td>EmployeeWorks Web App migration (several rows net new)</td></tr>
+<tr><td>Is invested in NAVA and wants to stay native</td><td>NAVA Web App (+ Extended if needed)</td></tr>
+<tr><td>Is buying HRSD net new</td><td>HRSD first, EmployeeWorks sequenced after</td></tr>
+<tr><td>Already has Moveworks</td><td>Add EmployeeWorks Web App and AI Control Tower; confirm portal scope</td></tr>
+<tr><td>Has high email volume into HR</td><td>Add HR AI Specialist on 1 to 3 services</td></tr>
+</table>
+<!-- ============ APPENDICES ============ -->
+<h2 id="appA" class="chapter">Appendix A. Scoping questionnaire (condensed)</h2>
+<p>Condensed from the EmployeeWorks Scoping Guide v1.0 (November 2026, asset ASS0004566). Use it in discovery workshops; responses drive the joint estimator.</p>
+<h3 id="appA-1">A.1 Engagement profile</h3>
+<table>
+<tr><th>#</th><th>Question</th><th>Why it matters</th></tr>
+<tr><td>1</td><td>Current portal: none / EC / EC Pro / Moveworks without portal / EC(Pro) + Moveworks / Service Portal or custom</td><td>Determines which sections apply</td></tr>
+<tr><td>2</td><td>AI assistant embedded in the portal today?</td><td>Migration vs net new</td></tr>
+<tr><td>3</td><td>AI assistant in scope for this engagement?</td><td>Portal, assistant or both</td></tr>
+<tr><td>4</td><td>What do you want to achieve?</td><td>Goal and scope</td></tr>
+<tr><td>5 (internal)</td><td>ServiceNow customer? EC/EC Pro live? NAVA? Moveworks? Now Mobile?</td><td>Routing</td></tr>
+<tr><td>6 (internal)</td><td>Which of Alumni, Communities, Approvals Hub, Kiosk, Manager Hub, Microsites, Campaigns, App Launcher, Content Publishing are used? Which are critical?</td><td>Capability gaps</td></tr>
+<tr><td>7 (internal)</td><td>Retire EC Pro or run alongside?</td><td>End state</td></tr>
+<tr><td>8 (internal)</td><td>Workflows in scope (HRSD, ITSM...)? Live? ITSM portal features (Walk-up, outages)?</td><td>Dependencies</td></tr>
+<tr><td>9 (internal)</td><td>Timeline driver; cutover vs phased; employees, countries, languages</td><td>Plan</td></tr>
+</table>
+<h3 id="appA-2">A.2 General, training and portal</h3>
+<ul>
+<li>Release version; products; portals; Now Mobile; Virtual Agent elsewhere.</li>
+<li>Objectives; in-flight initiatives; completion date; phases.</li>
+<li>Users and usage; process readiness and owners; countries; languages (agent view, portal, both; beyond the 24 OOTB; translation provider).</li>
+<li>Onsite workshops; SIT/UAT approach and duration; Test Management Support; number of admins (minimum 2).</li>
+<li>Training: web app (usually not needed), Knowledge, Reporting; numbers per role; on-demand vs ILT; OCM team.</li>
+<li>Migration path and change management; most-used portal elements; customization score 1 to 5; custom task types or external tasks in Inbox; modified My Task page.</li>
+<li>Capability needs: dotted-line org chart; communications (news, campaigns); microsites; forums; Manager Hub; App Launcher; external search sources; Concur/Workday approvals; kiosk (UKG, text updates, walk-up booking).</li>
+<li>Populations (office, frontline, managers, new hires, pre-hires, alumni); experiences (desktop, mobile, kiosk).</li>
+<li>Approval and task types; profile and org chart; reusable taxonomy per product.</li>
+</ul>
+<h3 id="appA-3">A.3 Moveworks assistant (Section 5.1)</h3>
+<table>
+<tr><th>#</th><th>Question</th></tr>
+<tr><td>1</td><td>Chat channels: Teams, Slack, Webex, Google Chat, Zoom; embedded in portal?</td></tr>
+<tr><td>2</td><td>Slack Channel Resolver needed?</td></tr>
+<tr><td>3</td><td>Knowledge sources to search (SharePoint, Confluence, Google Drive, ServiceNow KB, Box, Zendesk, Notion, intranet)</td></tr>
+<tr><td>4</td><td>Personal email/files search? Access mirrored from source or managed in Moveworks?</td></tr>
+<tr><td>5</td><td>ServiceNow as ticketing system? Other system and version?</td></tr>
+<tr><td>6</td><td>Form catalog domains</td></tr>
+<tr><td>7</td><td>Form access restrictions</td></tr>
+<tr><td>8</td><td>Live-agent handoff per team</td></tr>
+<tr><td>9</td><td>Identity provider</td></tr>
+<tr><td>10</td><td>Native self-service actions (lockout, MFA, password, software, DLs)</td></tr>
+<tr><td>11</td><td>On-premise systems</td></tr>
+<tr><td>12</td><td>Sandbox environments</td></tr>
+<tr><td>13</td><td>Custom Agent Studio skills; standard or custom integration</td></tr>
+<tr><td>14</td><td>Brief Me?</td></tr>
+<tr><td>15</td><td>Quick GPT?</td></tr>
+<tr><td>16</td><td>Business functions and population at launch</td></tr>
+<tr><td>17</td><td>Additional languages</td></tr>
+<tr><td>18</td><td>Security review status and duration</td></tr>
+</table>
+<h3 id="appA-4">A.4 Standard inclusions to quote</h3>
+<ul>
+<li><b>Web app</b>: branding with SSO; Inbox, Featured Apps, Kudos, Calendar, My Requests widgets; Inbox config; suggested prompts; standard notifications.</li>
+<li><b>Virtual Agent path</b>: activate standard VA and topics; one NLU model; joint topic modifications; enable admin to build topics; transfer to Agent Chat queues; tune NLU.</li>
+<li><b>Knowledge</b>: two KBs (agents; end users), one publishing and one review/retirement workflow each; standard features and reports.</li>
+<li><b>Reporting</b>: standard reports and dashboards; Performance Analytics (if licensed).</li>
+<li><b>Integrations</b>: beyond standard scope must be listed; customer provides integration SME; ServiceNow does not configure other systems.</li>
+</ul>
+
+<h2 id="appB">Appendix B. Go-live run sheet template</h2>
+<p>Adapted from the EWF Go-Live Deployment Checklist (asset 0003913) for an EmployeeWorks/Moveworks go-live.</p>
+<table>
+<tr><th>Stage</th><th>Step</th><th>Owner</th><th>Duration</th></tr>
+<tr><td rowspan="6">Prerequisites (weeks before)</td><td>Confirm date, method (pilot / phased / direct), freeze windows</td><td>PM</td><td></td></tr>
+<tr><td>Change request and CAB approval</td><td>PM</td><td></td></tr>
+<tr><td>Plugin entitlements and activation requests (HI, 2 business days' notice where needed)</td><td>Platform owner</td><td></td></tr>
+<tr><td>Dress rehearsal on clone of production; update run sheet timings</td><td>Platform architect</td><td></td></tr>
+<tr><td>Communications plan; Day 1 support; checkpoint meetings</td><td>OCM lead</td><td></td></tr>
+<tr><td>Load test and instance sizing review</td><td>Platform architect</td><td></td></tr>
+<tr><td rowspan="3">Health checks (day of)</td><td>Instance logs and performance</td><td>Admin</td><td>15 min</td></tr>
+<tr><td>MID / on-prem agent up and validated</td><td>Admin</td><td>15 min</td></tr>
+<tr><td>Moveworks connector test; user import status (enabled and bot-reachable users &gt; 0)</td><td>Moveworks admin</td><td>15 min</td></tr>
+<tr><td rowspan="3">Pre-commit</td><td>Activate plugins (e.g. Employee Center Core, Employee Experience Foundation, Employee Profile, EmployeeWorks components)</td><td>Admin</td><td>15 min</td></tr>
+<tr><td>Install Moveworks update sets in production</td><td>Admin</td><td>15 min</td></tr>
+<tr><td>Service accounts created; disable notifications if needed</td><td>Admin</td><td>10 min</td></tr>
+<tr><td rowspan="3">Commit</td><td>Migrate update sets in sequence; XML data (groups, roles, quick links)</td><td>Developer</td><td>60 min</td></tr>
+<tr><td>Create production Moveworks connector, bot account, bot access rule (pilot)</td><td>Moveworks admin</td><td>30 min</td></tr>
+<tr><td>Smoke test: impersonate users per role; ask top questions; submit a form; file a ticket; test handoff</td><td>Test lead</td><td>30 min</td></tr>
+<tr><td rowspan="3">Post-commit</td><td>Re-enable notifications; activate scheduled jobs</td><td>Admin</td><td>10 min</td></tr>
+<tr><td>Production verification testing and business verification testing</td><td>Business</td><td>60 min</td></tr>
+<tr><td>Go/No-go; redirect portal links; publish announcement; update change</td><td>PM</td><td>15 min</td></tr>
+<tr><td rowspan="2">Day 1</td><td>Morning health check; checkpoint meetings 08:00 and 15:00</td><td>Team</td><td></td></tr>
+<tr><td>Defects as Agile defects; enhancements as stories; vendor cases via HI / Moveworks support</td><td>PO</td><td></td></tr>
+</table>
+
+<h2 id="appC">Appendix C. Semantic test case template</h2>
+<table>
+<tr><th>Field</th><th>Example</th></tr>
+<tr><td>Test ID</td><td>HR-PTO-007</td></tr>
+<tr><td>Category / HR service</td><td>Leave / PTO balance</td></tr>
+<tr><td>Persona and region</td><td>Full-time employee, Germany</td></tr>
+<tr><td>Channel</td><td>Teams</td></tr>
+<tr><td>Utterance</td><td>"how many holidays have I got left this year"</td></tr>
+<tr><td>Expected outcome (ground truth)</td><td>Shows remaining annual leave from Workday with the German policy link; offers to request time off</td></tr>
+<tr><td>Path</td><td>Execution (look up) + guidance</td></tr>
+<tr><td>Actual response</td><td></td></tr>
+<tr><td>Correctness / Completeness / Safety / Appropriateness (1 to 4)</td><td></td></tr>
+<tr><td>Failure tags</td><td>e.g. Audience mismatch, Permission mismatch</td></tr>
+<tr><td>Root cause and fix</td><td></td></tr>
+<tr><td>Retest result</td><td></td></tr>
+</table>
+
+<h2 id="appD">Appendix D. HR AI Specialist requirements template</h2>
+<p>From the HRSD AI Specialist Implementor's Guide (tracks: Discover and Design, Configure, Testing, Go-Live).</p>
+<table>
+<tr><th>Section</th><th>Capture</th></tr>
+<tr><td>1. Target HR service</td><td>1 to 3 services and 1 to 3 geographies; volume by service (<code>sn_hr_core_case</code>); volume by contact type (exclude automated emails); quality of service descriptions; catch-all services; KB coverage (<code>kb_knowledge</code>), duplicates, attachments, update frequency</td></tr>
+<tr><td>2. Trigger conditions</td><td>Services, channels (email, chat, portal), geographies (subject person), assignment groups, objective field</td></tr>
+<tr><td>3. Criticality and urgency</td><td>Topics routed directly to humans (bereavement, complaints); urgent language handling; VIP handling (Keyword Assessment starter list)</td></tr>
+<tr><td>4. Requester data</td><td>Fields agents use: geo, manager vs IC, permanent vs contractor, full vs part time</td></tr>
+<tr><td>5. Search profile</td><td>KB categories or taxonomy topics; catalog items; historic cases only if insisted (time window, groups)</td></tr>
+<tr><td>6. Routing</td><td>State per scenario: critical, urgent, VIP, not enough info, below threshold, requester rejects, wrong group</td></tr>
+<tr><td>7. Response templates</td><td>Clarifying questions; solution proposed; reassign to human</td></tr>
+<tr><td>8. What good looks like</td><td>Priorities (deflection, speed, accuracy, FCR); baseline vs target vs 30/60/90-day actuals (MTTR, handling time)</td></tr>
+</table>
+
+<h2 id="appE">Appendix E. Sample discovery workshop agenda (2 days)</h2>
+<table>
+<tr><th>Session</th><th>Duration</th><th>Participants</th><th>Outcome</th></tr>
+<tr><td>Vision, goals and success criteria</td><td>1.5 h</td><td>Sponsor, product owner, HR and IT leads</td><td>Objectives, KPIs</td></tr>
+<tr><td>Current state: portals, assistants, channels</td><td>1.5 h</td><td>Platform owner, M365/Slack admins</td><td>Engagement profile and routing</td></tr>
+<tr><td>Request data deep dive</td><td>2 h</td><td>Service desk, HR ops, analyst</td><td>Top 20 request types, volume, bounce</td></tr>
+<tr><td>Knowledge and content sources</td><td>2 h</td><td>Knowledge managers, intranet owners</td><td>Source inventory, ACL model, remediation plan</td></tr>
+<tr><td>Identity and security</td><td>1.5 h</td><td>IAM, security, privacy</td><td>IdP, integration account, review plan</td></tr>
+<tr><td>Integrations and actions</td><td>2 h</td><td>Integration SMEs</td><td>Native skills, plugins, on-prem needs</td></tr>
+<tr><td>Portal (web app) and capability gaps</td><td>1.5 h</td><td>HR, UX</td><td>Migration path, customization score</td></tr>
+<tr><td>Governance, testing and autonomy</td><td>1 h</td><td>AI governance lead, PO</td><td>Thresholds, autonomy levels, AI Control Tower</td></tr>
+<tr><td>OCM and rollout</td><td>1 h</td><td>OCM, comms</td><td>Pilot population, wave plan</td></tr>
+<tr><td>Playback and next steps</td><td>1 h</td><td>All</td><td>Agreed scope and plan</td></tr>
+</table>
+
+<h2 id="appF">Appendix F. Sources</h2>
+<h3 id="appF-1">F.1 Documents in your HRSD folder</h3>
+<ul>
+<li>EmployeeWorks Scoping Guide v1.0 (November 2026, ASS0004566): product definitions, capability matrix, routing map, scoping questions, prerequisites, standard scope.</li>
+<li>ServiceNow Otto for HR Service Delivery Implementation Guide (October 2026): Otto positioning, deployment patterns, OCM, phases, metrics, autonomy, failure modes, testing rubric, readiness checklist, backout, HRSD Gen AI skills.</li>
+<li>HRSD AI Specialist Implementor's Guide (HTML toolkit): requirements template, discovery, testing, configuration and go-live tracks.</li>
+<li>EWF Go-Live Deployment Checklist (asset 0003913): go-live prerequisites, health checks, run sheet.</li>
+<li>Other HRSD materials (HR Case Management, EOT, Lifecycle Events, Journey Designer, Now Assist for HRSD, product architecture blueprints) informed the HR lifecycle and use-case chapters.</li>
+</ul>
+<h3 id="appF-2">F.2 Public sources</h3>
+<ul class="src">
+<li><a href="https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-launches-Autonomous-Workforce-that-thinks-and-acts-adds-Moveworks-to-the-ServiceNow-AI-Platform/default.aspx">ServiceNow press release: Autonomous Workforce, EmployeeWorks, Moveworks (26 Feb 2026)</a></li>
+<li><a href="https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-Otto-creates-the-unified-AI-experience-for-the-enterprise/default.aspx">ServiceNow press release: Otto (5 May 2026)</a></li>
+<li><a href="https://www.businesswire.com/news/home/20250310148527/en">ServiceNow to acquire Moveworks (10 Mar 2025)</a></li>
+<li><a href="https://www.constellationr.com/index%2ephp/insights/news/servicenow-integrates-moveworks-launches-autonomous-workforce-employeeworks">Constellation Research: ServiceNow integrates Moveworks, launches EmployeeWorks</a></li>
+<li><a href="https://siliconangle.com/2026/02/26/servicenow-debuts-autonomous-workforce-employeeworks-automation-tools/">SiliconANGLE: ServiceNow debuts Autonomous Workforce, EmployeeWorks</a></li>
+<li><a href="https://www.cio.com/article/4167410/servicenow-continues-its-ai-transformation-with-an-integrated-experience.html">CIO.com: ServiceNow continues its AI transformation</a></li>
+<li><a href="https://www.servicenow.com/community/employee-center-forum/servicenow-otto-amp-moveworks-ai-in-every-product/m-p/3544614">ServiceNow Community: ServiceNow Otto and Moveworks, AI in every product</a></li>
+<li><a href="https://www.moveworks.com/us/en/platform">Moveworks platform overview</a></li>
+<li><a href="https://docs.moveworks.com/harness/agentic-reasoning-engine">Moveworks docs: Agentic Reasoning Engine</a></li>
+<li><a href="https://docs.moveworks.com/tool-studio/core-concepts">Moveworks docs: Tool Studio core concepts</a></li>
+<li><a href="https://docs.moveworks.com/ai-assistant/search-connectors">Moveworks docs: Search connectors</a></li>
+<li><a href="https://docs.moveworks.com/ai-assistant/getting-started/implement-on-servicenow">Moveworks docs: Implement on ServiceNow</a></li>
+<li><a href="https://docs.moveworks.com/ai-assistant/employeeworks-web-app/connect-servicenow">Moveworks docs: Connect ServiceNow</a></li>
+<li><a href="https://docs.moveworks.com/ai-assistant/capabilities/channel-resolver-assistant">Moveworks docs: Channel Resolver</a></li>
+<li><a href="https://docs.moveworks.com/ai-assistant/productivity-boost/overview">Moveworks docs: Productivity features (Brief Me, Quick GPT)</a></li>
+<li><a href="https://moveworks.com/us/en/platform/security">Moveworks security and compliance</a></li>
+<li><a href="https://www.moveworks.com/us/en/company/news/press-releases/moveworks-third-party-agent-for-microsoft-365-copilot">Moveworks: third-party agent for Microsoft 365 Copilot (15 Jan 2025)</a></li>
+<li><a href="https://www.moveworks.com/us/en/company/news/press-releases/moveworks-partnership-with-microsoft-thought-marketplace-integration">Moveworks: Microsoft Marketplace integration (Sep 2025)</a></li>
+<li><a href="https://www.forrester.com/blogs/the-rise-of-digital-coworkers-moveworks-bets-big-on-ai-agents">Forrester: The rise of digital coworkers</a></li>
+<li><a href="https://www.g2.com/products/moveworks/reviews">G2: Moveworks / ServiceNow EmployeeWorks reviews</a></li>
+<li><a href="https://www.gartner.com/reviews/product/moveworks-ai-assistant-platform">Gartner Peer Insights: Moveworks AI Assistant Platform</a></li>
+<li><a href="https://aws.amazon.com/marketplace/reviews/reviews-list/B09KNLWHWV">AWS Marketplace: Moveworks reviews (aggregated)</a></li>
+<li><a href="https://www.trustradius.com/reviews/moveworks-2023-10-25-12-46-07">TrustRadius: Moveworks review</a></li>
+<li><a href="https://unthread.io/blog/moveworks-review/">Unthread blog: Moveworks review (competitor, biased)</a></li>
+<li><a href="https://workativ.com/hr/blog/moveworks-reviews">Workativ blog: Moveworks reviews (competitor, biased)</a></li>
+</ul>
+<p class="small">Prepared December 2026. Product names, packaging and capabilities change frequently; verify against current ServiceNow and Moveworks documentation before contractual use.</p>
+<p style="text-align:center;margin-top:40px" class="small">End of guide</p>
+</main>
+</div>
+<a class="toTop" href="#top">↑ Top</a>
+<script>
+(function(){
+  var q=document.getElementById('tocq');
+  if(!q) return;
+  q.addEventListener('input',function(){
+    var v=q.value.toLowerCase();
+    document.querySelectorAll('#toc a').forEach(function(a){
+      a.style.display = a.textContent.toLowerCase().indexOf(v) > -1 ? '' : 'none';
+    });
+  });
+})();
+</script>
+</body>
+</html>
